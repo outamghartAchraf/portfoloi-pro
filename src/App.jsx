@@ -10,17 +10,38 @@ import Projects from "./pages/Projects";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
 
+// Remember the visitor's theme choice (safe if storage is unavailable)
+const getInitialTheme = () => {
+  try {
+    return localStorage.getItem("theme") !== "light";
+  } catch {
+    return true;
+  }
+};
+
 function App() {
   const [loading, setLoading] = useState(true);
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(getInitialTheme);
 
-  useEffect(() => { setTimeout(() => setLoading(false), 1200); }, []);
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+  }, [darkMode]);
 
   if (loading) return <PageLoader />;
 
   return (
     <BrowserRouter>
-      <div className={darkMode ? "min-h-screen bg-[#050714] text-slate-200" : "min-h-screen bg-[#F0F4FF] text-slate-800"}>
+      {/* the "light" class switches on the light-mode rules in index.css */}
+      <div className={darkMode ? "min-h-screen bg-[#050714] text-slate-200" : "light min-h-screen bg-[#F0F4FF] text-slate-800"}>
         <BackgroundEffects />
         <Sidebar darkMode={darkMode} toggleTheme={() => setDarkMode((d) => !d)} />
         <main className="md:ml-[72px] pb-[68px] md:pb-0 relative z-10">

@@ -6,6 +6,19 @@ html {
 	scroll-behavior: smooth;
 }
 
+html,
+body,
+#root {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-width: 320px;
+}
+
 * {
 	-webkit-tap-highlight-color: transparent;
 }
@@ -88,4 +101,90 @@ svg {
 	100% {
 		transform: translateX(-50%);
 	}
+}
+
+/* ==========================================================
+   LIGHT MODE
+   Active when App adds the "light" class. Only affects <main>
+   (the Sidebar stays dark). :where() keeps specificity low so
+   hover:/focus: utilities from Tailwind still win.
+   Dark mode is untouched.
+   ========================================================== */
+
+/* ---- text ---- */
+:where(.light main) .text-white     { color: #0f172a; }
+:where(.light main) .text-slate-100 { color: #0f172a; }
+:where(.light main) .text-slate-200 { color: #1e293b; }
+:where(.light main) .text-slate-300 { color: #334155; }
+:where(.light main) .text-slate-400 { color: #475569; }
+:where(.light main) .text-slate-500 { color: #64748b; }
+:where(.light main) .text-slate-600 { color: #64748b; }
+:where(.light main) .text-blue-300  { color: #1d4ed8; }
+:where(.light main) .text-blue-400  { color: #2563eb; }
+:where(.light main) .text-emerald-400 { color: #047857; }
+
+/* white text on solid blue gradient buttons stays white */
+:where(.light main) .text-white.from-blue-500 { color: #fff; }
+
+/* ---- surfaces and borders ---- */
+:where(.light main) [class*="bg-white/"] {
+	background-color: rgba(255, 255, 255, 0.75);
+}
+:where(.light main) [class*="hover:bg-white/"]:hover {
+	background-color: rgba(37, 99, 235, 0.08);
+}
+:where(.light main) [class*="border-white/"] {
+	border-color: rgba(15, 23, 42, 0.12);
+}
+:where(.light main) .bg-white\/95 {
+	background-color: #fff;
+	border: 1px solid rgba(15, 23, 42, 0.1);
+}
+:where(.light main) .bg-\[\#050714\] {
+	background-color: #f0f4ff; /* timeline dots */
+}
+
+/* ---- dark cards stay dark (code card, chips, profile card, form) ---- */
+:where(.light main [class*="bg-slate-900"]) .text-white,
+:where(.light main) [class*="bg-slate-900"].text-white     { color: #fff; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-100,
+:where(.light main) [class*="bg-slate-900"].text-slate-100 { color: #f1f5f9; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-200,
+:where(.light main) [class*="bg-slate-900"].text-slate-200 { color: #e2e8f0; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-300,
+:where(.light main) [class*="bg-slate-900"].text-slate-300 { color: #cbd5e1; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-400,
+:where(.light main) [class*="bg-slate-900"].text-slate-400 { color: #94a3b8; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-500,
+:where(.light main) [class*="bg-slate-900"].text-slate-500 { color: #64748b; }
+:where(.light main [class*="bg-slate-900"]) .text-slate-600,
+:where(.light main) [class*="bg-slate-900"].text-slate-600 { color: #475569; }
+:where(.light main [class*="bg-slate-900"]) .text-blue-300,
+:where(.light main) [class*="bg-slate-900"].text-blue-300  { color: #93c5fd; }
+:where(.light main [class*="bg-slate-900"]) .text-blue-400,
+:where(.light main) [class*="bg-slate-900"].text-blue-400  { color: #60a5fa; }
+:where(.light main [class*="bg-slate-900"]) .text-emerald-400,
+:where(.light main) [class*="bg-slate-900"].text-emerald-400 { color: #34d399; }
+:where(.light main [class*="bg-slate-900"]) [class*="bg-white/"] {
+	background-color: rgba(255, 255, 255, 0.06);
+}
+:where(.light main [class*="bg-slate-900"]) [class*="border-white/"] {
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- outlined heading word ("Projets", "Technologies"...) ---- */
+:where(.light main) [style*="text-stroke"] {
+	-webkit-text-stroke: 1.5px #2563eb !important;
+	color: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* ---- gradient texts that were too pale on a light background ---- */
+:where(.light main) [style*="252, 211, 77"] {
+	background-image: linear-gradient(135deg, #2563eb, #0891b2, #d97706) !important;
+}
+:where(.light main) [style*="96, 165, 250"] {
+	background-image: linear-gradient(135deg, #2563eb, #0891b2) !important;
+}
+:where(.light main) .bg-clip-text.from-blue-400 {
+	background-image: linear-gradient(to right, #2563eb, #0891b2);
 }
