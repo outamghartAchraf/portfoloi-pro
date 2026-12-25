@@ -25,14 +25,14 @@ function ProjectCard({ title, desc, tags = [], gradient, image, categories = [],
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display font-bold text-lg leading-snug text-white mb-1.5">{title}</h3>
+        <h2 className="font-display font-bold text-lg leading-snug text-white mb-1.5">{title}</h2>
         <p className="text-sm leading-relaxed text-slate-400 line-clamp-3 mb-4">{desc}</p>
 
         {/* Stack as plain text, not a row of boxed chips */}
         {tags.length > 0 && (
           <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-300 mb-5">
-            {tags.map((t) => (
-              <li key={t}>{t}</li>
+            {tags.map((tag) => (
+              <li key={tag}>{t("technologyNames")[tag] || tag}</li>
             ))}
           </ul>
         )}

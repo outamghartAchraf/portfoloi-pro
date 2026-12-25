@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -101,49 +100,19 @@ function ProjectNavigationCard({ project, label, direction, titleKey }) {
 
 function ProjectDetails({ darkMode }) {
   const { slug } = useParams();
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const projectIndex = PROJECTS.findIndex((entry) => entry.slug === slug);
   const project = projectIndex >= 0 ? PROJECTS[projectIndex] : null;
   const item = project ? t(`projects.items.${project.key}`) : null;
-  const stackGroups = project ? getProjectTechnologyGroups(project) : [];
+  const technologyNames = t("technologyNames");
+  const stackGroups = project ? getProjectTechnologyGroups(project).map((group) => ({
+    ...group,
+    technologies: group.technologies.map((name) => technologyNames[name] || name),
+  })) : [];
   const previousProject = projectIndex > 0 ? PROJECTS[projectIndex - 1] : null;
   const nextProject = projectIndex >= 0 && projectIndex < PROJECTS.length - 1
     ? PROJECTS[projectIndex + 1]
     : null;
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
-
-  useEffect(() => {
-    const previousTitle = document.title;
-    const description = document.querySelector('meta[name="description"]');
-    const openGraphTitle = document.querySelector('meta[property="og:title"]');
-    const openGraphDescription = document.querySelector('meta[property="og:description"]');
-    const previousDescription = description?.content;
-    const previousOpenGraphTitle = openGraphTitle?.content;
-    const previousOpenGraphDescription = openGraphDescription?.content;
-    const pageTitle = project && item
-      ? `${item.title} | Achraf Outamghart`
-      : `${t("projects.caseStudy.notFoundTitle")} | Achraf Outamghart`;
-    const pageDescription = project && item
-      ? item.summary || item.desc
-      : t("projects.caseStudy.notFound");
-
-    document.title = pageTitle;
-    if (description) description.content = pageDescription;
-    if (openGraphTitle) openGraphTitle.content = pageTitle;
-    if (openGraphDescription) openGraphDescription.content = pageDescription;
-
-    return () => {
-      document.title = previousTitle;
-      if (description && previousDescription !== undefined) description.content = previousDescription;
-      if (openGraphTitle && previousOpenGraphTitle !== undefined) openGraphTitle.content = previousOpenGraphTitle;
-      if (openGraphDescription && previousOpenGraphDescription !== undefined) {
-        openGraphDescription.content = previousOpenGraphDescription;
-      }
-    };
-  }, [slug, language]);
 
   if (!project || !item) {
     return (
@@ -406,6 +375,7 @@ function ProjectDetails({ darkMode }) {
         {project.gallery?.length > 0 && (
           <ProjectDetailSection id="project-gallery" title={labels.gallery} icon={faImages}>
             <ProjectGallery
+              key={project.slug}
               images={project.gallery}
               title={item.title}
               labels={labels}

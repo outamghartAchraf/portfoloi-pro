@@ -21,6 +21,20 @@ const CV_UPDATED = "2026";
 function ResumeSection() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("edu");
+  function handleTabKey(event, index) {
+    const destinations = {
+      ArrowLeft: (index + TABS.length - 1) % TABS.length,
+      ArrowRight: (index + 1) % TABS.length,
+      Home: 0,
+      End: TABS.length - 1,
+    };
+    const next = TABS[destinations[event.key]];
+    if (!next) return;
+    event.preventDefault();
+    setActiveTab(next.id);
+    document.getElementById(`resume-${next.id}`).focus();
+  }
+
   const sourceTimeline = activeTab === "edu" ? EDUCATION : activeTab === "exp" ? EXPERIENCE : null;
   const timeline = sourceTimeline?.map((item) => {
     const section = activeTab === "edu" ? "educationItems" : "experienceItems";
@@ -51,11 +65,15 @@ function ResumeSection() {
       </div>
 
       {/* Tabs (segmented control) */}
-      <div role="tablist" className="inline-flex w-full flex-nowrap gap-1 p-1 mb-4 rounded-2xl border border-white/10 bg-white/5 sm:mb-6 sm:w-fit sm:flex-wrap">
-        {TABS.map((tab) => (
+      <div role="tablist" aria-label={t("resume.label")} className="inline-flex w-full flex-nowrap gap-1 p-1 mb-4 rounded-2xl border border-white/10 bg-white/5 sm:mb-6 sm:w-fit sm:flex-wrap">
+        {TABS.map((tab, index) => (
           <button
             key={tab.id}
             role="tab"
+            id={`resume-${tab.id}`}
+            aria-controls="resume-panel"
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            onKeyDown={(event) => handleTabKey(event, index)}
             aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`min-w-0 flex-1 whitespace-nowrap px-1 py-2 text-xs rounded-xl font-medium transition-all sm:flex-initial sm:px-5 sm:text-sm ${
@@ -70,7 +88,7 @@ function ResumeSection() {
       </div>
 
       {/* Content */}
-      <div role="tabpanel">
+      <div role="tabpanel" id="resume-panel" aria-labelledby={`resume-${activeTab}`} tabIndex={0}>
         {timeline && (
           <div className="relative pl-5 sm:pl-8 space-y-3 sm:space-y-4">
             <div aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-blue-500/20 to-transparent" />

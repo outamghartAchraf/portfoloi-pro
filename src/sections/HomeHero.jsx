@@ -9,8 +9,8 @@ import StatusBadge from "./StatusBadge";
 import PageContainer from "../components/PageContainer";
 import { useLanguage } from "../context/LanguageContext";
 import mycv from "../assets/mycv.pdf";
-import profileImg from "../assets/profile2.webp"; // your photo (change path if needed)
-import profimg from "../assets/profile-no-bg.webp"; // your photo (change path if needed)
+import portraitSmall from "../assets/portrait-420.webp";
+import portraitLarge from "../assets/portrait-840.webp";
 
 /*
   HYBRID: the calm structure of the new design (solid name, quiet stats, one glow,
@@ -164,13 +164,21 @@ function HomeHeroHybrid() {
 
         {/* ───────── Right: the ONE bold element (from the first design) ───────── */}
         <figure
-          className="hero-rise relative order-1 mt-12 lg:order-2 mx-auto lg:mx-0 lg:justify-self-end w-[170px] max-w-full sm:w-[220px] md:mt-0 md:w-[260px] lg:w-full lg:max-w-[420px]"
+          className="hero-rise relative order-1 mt-12 max-[359px]:mt-10 max-[359px]:w-[142px] lg:order-2 mx-auto lg:mx-0 lg:justify-self-end w-[170px] max-w-full sm:w-[220px] md:mt-0 md:w-[260px] lg:w-full lg:max-w-[420px]"
           style={delay(120)}
         >
           {/* gradient frame, kept from v1 (the only place amber appears) */}
           <div className="hero-profile-frame rounded-[30px] bg-gradient-to-br from-blue-500/80 via-cyan-400/30 to-amber-300/60 p-[1.5px]">
             <div className="hero-profile-surface overflow-hidden rounded-[28.5px] lg:aspect-[4/5]">
-              <img src={profimg} decoding="sync" alt="Achraf Outamghart" className="h-auto w-full object-contain lg:h-full lg:object-cover" />
+              <img
+                src={portraitLarge}
+                srcSet={`${portraitSmall} 420w, ${portraitLarge} 840w`}
+                sizes="(min-width: 1024px) 420px, (min-width: 768px) 260px, (min-width: 640px) 220px, 170px"
+                width="840"
+                height="1046"
+                alt="Achraf Outamghart"
+                className="h-auto w-full object-contain lg:h-full lg:object-cover"
+              />
             </div>
           </div>
 

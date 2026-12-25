@@ -59,6 +59,7 @@ function SkillsGrid() {
       <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 mb-4 sm:mb-8">
         <div className="min-w-0 w-full overflow-x-auto touch-pan-x scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:contents">
           <FilterBar
+            ariaLabel={t("filterLabel")}
             filters={filters}
             active={activeFilter}
             onChange={setActiveFilter}
@@ -78,7 +79,7 @@ function SkillsGrid() {
             {groupByCategory(filteredSkills).map(([category, items]) => (
               <section key={category} aria-label={categoryLabel(category, filters)}>
                 <div className="flex items-center gap-3 mb-4">
-                  <h3 className="text-sm font-semibold text-slate-200">{categoryLabel(category, filters)}</h3>
+                  <h2 className="text-sm font-semibold text-slate-200">{categoryLabel(category, filters)}</h2>
                   <span className="text-xs tabular-nums text-slate-500">{items.length}</span>
                   <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
                 </div>

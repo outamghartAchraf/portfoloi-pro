@@ -6,8 +6,6 @@ import PageContainer from "../components/PageContainer";
 import { useLanguage } from "../context/LanguageContext";
 import { PROJECTS, PROJECT_FILTERS } from "../data/projects";
 
-const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
 /* Only motion on this page: a quick fade/rise when the grid appears or the filter changes. */
 const PROJECTS_CSS = `
 @keyframes projects-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -44,6 +42,7 @@ function ProjectsGrid() {
       <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 mb-4 sm:mb-8">
         <div className="min-w-0 w-full overflow-x-auto touch-pan-x scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:contents">
           <FilterBar
+            ariaLabel={t("filterLabel")}
             filters={filters}
             active={activeFilter}
             onChange={setActiveFilter}

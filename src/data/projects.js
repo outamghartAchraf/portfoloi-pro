@@ -56,7 +56,7 @@ export const PROJECTS = [
     emoji: "📚",
     image:  clicmd,
     github: "https://github.com/outamghartAchraf/LibCore-Gestion-de-Biblioth-que.git",  
-    demo: "https://libcore-demo-git-main-outamghartachrafs-projects.vercel.app/",  
+    demo: "https://libcore-demo.vercel.app/",
   },
 
   {
@@ -160,7 +160,7 @@ export const PROJECTS = [
    
 ];
 
-export const PROJECT_FILTERS = ["all", "web", "fullstack", "frontend", "mobile"];
+export const PROJECT_FILTERS = ["all", "web", "fullstack", "backend", "frontend", "mobile"];
 
 const TECHNOLOGY_CATEGORIES = {
   "Laravel 12": "backend",

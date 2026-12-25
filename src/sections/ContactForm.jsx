@@ -24,12 +24,12 @@ function ContactForm({ darkMode }) {
   const [form, setForm] = useState({ email: "", subject: "", message: "" });
   const contactItems = [
     { icon: faEnvelope, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
-    { icon: faPhone, label: "Téléphone / Phone", value: PHONE, href: "tel:+212604845480" },
+    { icon: faPhone, label: t("contact.phone"), value: PHONE, href: "tel:+212604845480" },
     { icon: faGithub, label: "GitHub", value: "github.com/outamghartAchraf", href: "https://github.com/outamghartAchraf", external: true },
     { icon: faLinkedin, label: "LinkedIn", value: "linkedin.com/in/achraf-outamghart", href: "https://linkedin.com/in/achraf-outamghart", external: true },
     { icon: faLocationDot, label: t("contact.locationLabel"), value: t("contact.location") },
   ];
-  const [sent, setSent] = useState(false);
+  const [mailRequested, setMailRequested] = useState(false);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -39,7 +39,7 @@ function ContactForm({ darkMode }) {
     e.preventDefault();
     const body = `${form.message}\n\n— ${form.email}`;
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setMailRequested(true);
   };
 
   return (
@@ -130,10 +130,10 @@ function ContactForm({ darkMode }) {
                 <FontAwesomeIcon icon={faPaperPlane} className="w-4 h-4" />
               </button>
 
-              {sent && (
+              {mailRequested && (
                 <p role="status" className="mt-3 flex items-center justify-center gap-2 text-xs text-emerald-400">
                   <FontAwesomeIcon icon={faCircleCheck} className="w-3.5 h-3.5" />
-                  {t("contact.sent")}
+                  {t("contact.mailHint")}
                 </p>
               )}
             </div>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight, faXmark } from "@fortawesome/free-solid-svg-icons";
 
@@ -7,46 +7,49 @@ const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:rin
 function ProjectGallery({ images = [], title, labels, darkMode }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const dialogRef = useRef(null);
-  const closeButtonRef = useRef(null);
+  const openerRef = useRef(null);
+  const activeImage = images[activeIndex];
 
-  useEffect(() => {
-    if (activeIndex === null) return undefined;
-
-    const previousFocus = document.activeElement;
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setActiveIndex(null);
-      } else if (event.key === "ArrowLeft" && images.length > 1) {
-        setActiveIndex((index) => (index - 1 + images.length) % images.length);
-      } else if (event.key === "ArrowRight" && images.length > 1) {
-        setActiveIndex((index) => (index + 1) % images.length);
-      } else if (event.key === "Tab") {
-        const controls = dialogRef.current?.querySelectorAll("button:not(:disabled)");
-        if (!controls?.length) return;
-        const first = controls[0];
-        const last = controls[controls.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
+  // Keep the same modal and keyboard focus while moving between images.
+  const open = Boolean(activeImage);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      previousFocus?.focus?.();
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
     };
-  }, [activeIndex, images.length]);
+  }, [open]);
+
+  function closeGallery() {
+    dialogRef.current.close();
+    openerRef.current?.focus({ preventScroll: true });
+    setActiveIndex(null);
+  }
+
+  function move(step) {
+    setActiveIndex((index) => (index + step + images.length) % images.length);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "ArrowRight") move(1);
+    if (event.key !== "Tab") return;
+
+    const buttons = event.currentTarget.querySelectorAll("button");
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
 
   if (!images.length) return null;
 
-  const activeImage = activeIndex === null ? null : images[activeIndex];
   const activeSrc = typeof activeImage === "string" ? activeImage : activeImage?.src;
   const activeAlt = typeof activeImage === "string" ? `${title} ${activeIndex + 1}` : activeImage?.alt || `${title} ${activeIndex + 1}`;
 
@@ -61,7 +64,10 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
             <button
               key={`${src}-${index}`}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setActiveIndex(index);
+              }}
               aria-label={`${labels.openImage}: ${alt}`}
               className={`group overflow-hidden rounded-xl border ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"} ${FOCUS}`}
             >
@@ -74,23 +80,24 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
       </div>
 
       {activeImage && (
-        <div
+        <dialog
           ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-          tabIndex={-1}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setActiveIndex(null);
+          onKeyDown={handleKeyDown}
+          onCancel={(event) => {
+            event.preventDefault();
+            closeGallery();
           }}
-          className="fixed inset-0 z-[300] flex items-center justify-center bg-slate-950/95 p-4 backdrop-blur-sm"
+          aria-label={title}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeGallery();
+          }}
+          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center bg-slate-950/95 p-4 open:flex backdrop:backdrop-blur-sm"
         >
           <button
-            ref={closeButtonRef}
             type="button"
-            onClick={() => setActiveIndex(null)}
+            onClick={closeGallery}
             aria-label={labels.closeImage}
-            className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 ${FOCUS}`}
+            className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 ${FOCUS}`}
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
@@ -98,14 +105,15 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
           {images.length > 1 && (
             <button
               type="button"
-              onClick={() => setActiveIndex((index) => (index - 1 + images.length) % images.length)}
+              onClick={() => move(-1)}
               aria-label={labels.previousImage}
-              className={`absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 sm:left-6 ${FOCUS}`}
+              className={`absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:left-6 ${FOCUS}`}
             >
               <FontAwesomeIcon icon={faChevronLeft} />
             </button>
           )}
 
+          <span className="sr-only" aria-live="polite">{activeAlt} ({activeIndex + 1}/{images.length})</span>
           <img
             src={activeSrc}
             alt={activeAlt}
@@ -116,14 +124,14 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
           {images.length > 1 && (
             <button
               type="button"
-              onClick={() => setActiveIndex((index) => (index + 1) % images.length)}
+              onClick={() => move(1)}
               aria-label={labels.nextImage}
-              className={`absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-white/20 sm:right-6 ${FOCUS}`}
+              className={`absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:right-6 ${FOCUS}`}
             >
               <FontAwesomeIcon icon={faChevronRight} />
             </button>
           )}
-        </div>
+        </dialog>
       )}
     </>
   );

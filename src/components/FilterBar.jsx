@@ -3,7 +3,7 @@
   Changes: no built-in bottom margin (it pushed the counter next to it out of line),
   bigger touch targets, keyboard focus ring, and aria-pressed for screen readers.
 */
-function FilterBar({ filters, active, onChange, ariaLabel = "Filtres", className = "flex-wrap" }) {
+function FilterBar({ filters, active, onChange, ariaLabel, className = "flex-wrap" }) {
   return (
     <div role="group" aria-label={ariaLabel} className={`flex ${className} gap-2`}>
       {filters.map(({ id, label }) => {

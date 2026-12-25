@@ -43,14 +43,14 @@ function Sidebar({ darkMode, toggleTheme }) {
       {/* ───────── Mobile: floating controls ───────── */}
       <div className={`md:hidden fixed top-3 right-3 z-50 flex items-center gap-1.5 px-2 py-1 text-[11px] rounded-2xl backdrop-blur-md border shadow-lg ${
         darkMode
-          ? "bg-[#0B0F19]/85 border-white/10"
+          ? "bg-[#0B0F19]/85 border-white/10 text-slate-300"
           : "bg-white/85 border-slate-200 text-slate-700"
       }`}>
         <button
           type="button"
           onClick={toggleLanguage}
           aria-label={language === "fr" ? t("nav.switchToEnglish") : t("nav.switchToFrench")}
-          className="w-11 h-10 flex items-center justify-center rounded-xl text-slate-300 hover:text-blue-400 hover:bg-white/10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+          className="w-11 h-10 flex items-center justify-center rounded-xl hover:bg-blue-500/10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
         >
           <span className="text-[10px] font-mono font-semibold tracking-tight">{language === "fr" ? "FR / EN" : "EN / FR"}</span>
         </button>
@@ -59,7 +59,7 @@ function Sidebar({ darkMode, toggleTheme }) {
           type="button"
           onClick={toggleTheme}
           aria-label={darkMode ? t("nav.ariaThemeLight") : t("nav.ariaThemeDark")}
-          className="w-10 h-10 flex items-center justify-center rounded-xl text-slate-300 hover:text-blue-400 hover:bg-white/10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+          className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-blue-500/10 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
         >
           <FontAwesomeIcon icon={darkMode ? faMoon : faSun} className="w-4 h-4" />
         </button>
@@ -114,7 +114,7 @@ function Sidebar({ darkMode, toggleTheme }) {
       {/* ───────── Mobile: bottom bar ───────── */}
       <nav
         aria-label={language === "fr" ? "Navigation principale" : "Main navigation"}
-        className={`flex md:hidden fixed bottom-0 left-0 right-0 z-[200] border-t backdrop-blur-xl pb-[env(safe-area-inset-bottom,0px)] ${
+        className={`mobile-nav flex md:hidden fixed bottom-0 left-0 right-0 z-[200] border-t backdrop-blur-xl pb-[env(safe-area-inset-bottom,0px)] ${
           darkMode
             ? "border-white/10 bg-[rgba(5,7,20,.95)]"
             : "border-slate-200 bg-white/90"
@@ -127,7 +127,7 @@ function Sidebar({ darkMode, toggleTheme }) {
             end={path === "/"}
             style={{ flex: 1 }}
             className={({ isActive }) =>
-              `relative min-h-[52px] flex flex-col items-center justify-center px-0.5 py-2 gap-0.5 text-[9px] sm:text-[10px] font-mono transition-colors ${
+              `relative min-h-[52px] flex flex-col items-center justify-center px-0.5 py-2 gap-0.5 text-[9px] min-[360px]:text-[10px] font-mono transition-colors ${
                 isActive ? "text-blue-400" : "text-slate-400"
               }`
             }

@@ -6,7 +6,7 @@ function SectionHeader({ num, label, title, ghost, sub }) {
         {num} - {label}
       </p>
 
-      <h2 className="font-display font-bold text-3xl sm:text-4xl text-white leading-none tracking-tight mb-2.5">
+      <h1 className="font-display font-bold text-3xl sm:text-4xl text-white leading-none tracking-tight mb-2.5">
         {title}{" "}
         {/* outlined word: stronger stroke + faint fill so it stays readable on the dark background */}
         <span
@@ -15,7 +15,7 @@ function SectionHeader({ num, label, title, ghost, sub }) {
         >
           {ghost}
         </span>
-      </h2>
+      </h1>
 
       {sub && <p className="text-sm text-slate-400 max-w-[640px]">{sub}</p>}
     </div>
