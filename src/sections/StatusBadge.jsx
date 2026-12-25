@@ -1,6 +1,13 @@
+import { useLanguage } from "../context/LanguageContext";
+
 function StatusBadge() {
-  return <div className="inline-flex items-center gap-2.5 bg-white/5 border border-white/15 backdrop-blur-xl px-4 py-2 rounded-full text-xs font-medium tracking-widest text-blue-300 mb-6">
-    Disponible pour projets</div>;
+  const { t } = useLanguage();
+
+  return (
+    <div className="inline-flex max-w-full items-center justify-center rounded-full border border-white/15 bg-white/5 px-3 py-2 text-center text-[10px] font-medium leading-4 tracking-wide text-blue-300 backdrop-blur-xl sm:text-xs sm:tracking-widest">
+      {t("status")}
+    </div>
+  );
 }
 
 export default StatusBadge;

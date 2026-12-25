@@ -1,8 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircleCheck, faHourglassHalf, faArrowUpRightFromSquare, faAward } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "../context/LanguageContext";
 
 // `icon` is a FontAwesome icon (e.g. faAward). `link` is optional.
 function CertCard({ icon, title, org, date, status, link }) {
+  const { t } = useLanguage();
   const done = status === "done";
 
   return (
@@ -12,7 +14,7 @@ function CertCard({ icon, title, org, date, status, link }) {
           href={link}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Voir la certification ${title}`}
+          aria-label={`${t("resume.viewCertification")} ${title}`}
           className="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-slate-300 hover:text-blue-400 hover:bg-white/15 transition-all"
         >
           <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="w-3 h-3" />
@@ -30,11 +32,11 @@ function CertCard({ icon, title, org, date, status, link }) {
       <div className="mt-auto">
         {done ? (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold">
-            <FontAwesomeIcon icon={faCircleCheck} className="w-2.5 h-2.5" /> Validé
+            <FontAwesomeIcon icon={faCircleCheck} className="w-2.5 h-2.5" /> {t("resume.done")}
           </span>
         ) : (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-[10px] font-semibold">
-            <FontAwesomeIcon icon={faHourglassHalf} className="w-2.5 h-2.5" /> En cours
+            <FontAwesomeIcon icon={faHourglassHalf} className="w-2.5 h-2.5" /> {t("resume.progress")}
           </span>
         )}
       </div>

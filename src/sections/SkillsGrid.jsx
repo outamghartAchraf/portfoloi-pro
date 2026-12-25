@@ -3,12 +3,10 @@ import SkillCard from "../components/SkillCard";
 import FilterBar from "../components/FilterBar";
 import SectionHeader from "../components/SectionHeader";
 import PageContainer from "../components/PageContainer";
+import { useLanguage } from "../context/LanguageContext";
 import { SKILLS, SKILL_FILTERS } from "../data/skills";
 
-/*
-  Only motion on this page: a quick fade/rise when the grid appears or the
-  filter changes (it shows what changed). Hover on cards is a colour change only.
-*/
+ 
 const SKILLS_CSS = `
 @keyframes skills-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .skills-in { animation: skills-in .35s cubic-bezier(.23,1,.32,1) both; }
@@ -39,28 +37,36 @@ function groupByCategory(skills) {
 const GRID = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3";
 
 function SkillsGrid() {
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState("all");
-  const filters = SKILL_FILTERS;
+  const filters = SKILL_FILTERS.map((filter) => ({ ...filter, label: t(`skills.filters.${filter.id}`) }));
 
   const filteredSkills =
     activeFilter === "all" ? SKILLS : SKILLS.filter((skill) => skill.category === activeFilter);
 
   return (
-    <PageContainer className="py-6 sm:py-10">
+    <PageContainer className="pt-16 md:pt-8 pb-6 sm:pb-10">
       <style>{SKILLS_CSS}</style>
 
       <SectionHeader
         num="02"
-        label="Skills"
-        title="Mes"
-        ghost="Technologies"
-        sub="Les outils que j'utilise pour créer des solutions digitales."
+        label={t("skills.label")}
+        title={t("skills.title")}
+        ghost={t("skills.ghost")}
+        sub={t("skills.sub")}
       />
 
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
-        <FilterBar filters={filters} active={activeFilter} onChange={setActiveFilter} />
-        <p className="text-sm tabular-nums text-slate-400 whitespace-nowrap" aria-live="polite">
-          {filteredSkills.length} technologie{filteredSkills.length > 1 ? "s" : ""}
+      <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 mb-4 sm:mb-8">
+        <div className="min-w-0 w-full overflow-x-auto touch-pan-x scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:contents">
+          <FilterBar
+            filters={filters}
+            active={activeFilter}
+            onChange={setActiveFilter}
+            className="flex-nowrap sm:flex-wrap [&>button]:shrink-0 sm:[&>button]:shrink"
+          />
+        </div>
+        <p className="self-end text-sm tabular-nums text-slate-400 whitespace-nowrap sm:self-auto" aria-live="polite">
+          {filteredSkills.length} {filteredSkills.length > 1 ? t("skills.technologies") : t("skills.technology")}
         </p>
       </div>
 

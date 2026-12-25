@@ -6,54 +6,65 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCE, TABS } from "../data/resume";
 import TimelineItem from "../components/TimelineItem";
 import CertCard from "../components/CertCard";
 import PageContainer from "../components/PageContainer";
+import { useLanguage } from "../context/LanguageContext";
 import mycv from "../assets/mycv.pdf";
+import { PROJECTS } from "../data/projects";
+import { SKILLS } from "../data/skills";
 
 
 const STATS = [
-  ["2+", "Ans d'exp."],
-  ["6+", "Certifications"],
-  ["30+", "Projets"],
-  ["10+", "Technologies"],
+  ["2+", "resume.stats.0"],
+  [`${PROJECTS.length}+`, "resume.stats.1"],
+  [`${SKILLS.length}`, "resume.stats.2"],
 ];
-const CV_UPDATED = "2025";  
+const CV_UPDATED = "2026";
 function ResumeSection() {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("edu");
-
-  const timeline = activeTab === "edu" ? EDUCATION : activeTab === "exp" ? EXPERIENCE : null;
+  const sourceTimeline = activeTab === "edu" ? EDUCATION : activeTab === "exp" ? EXPERIENCE : null;
+  const timeline = sourceTimeline?.map((item) => {
+    const section = activeTab === "edu" ? "educationItems" : "experienceItems";
+    const translated = t(`resume.${section}.${item.title}`);
+    return typeof translated === "object"
+      ? { ...item, ...translated, date: translated.date || item.date }
+      : item;
+  });
 
   return (
-    <PageContainer className="py-6 sm:py-10">
-      <SectionHeader num="05" label="Resume" title="Mon" ghost="Parcours" sub="Formation, expérience et certifications." />
+    <PageContainer className="pt-16 md:pt-8 pb-6 sm:pb-10">
+      <SectionHeader num="04" label={t("resume.label")} title={t("resume.title")} ghost={t("resume.ghost")} sub={t("resume.sub")} />
 
       {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
-        {STATS.map(([n, l]) => (
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-4 sm:mb-8">
+        {STATS.map(([n, labelKey]) => (
           <div
-            key={l}
-            className="group relative overflow-hidden border border-white/10 bg-white/5 rounded-2xl py-4 px-4 text-center hover:border-blue-500/30 transition-colors"
+            key={labelKey}
+            className="group relative min-w-0 overflow-hidden border border-white/10 bg-white/5 rounded-2xl py-3 sm:py-4 px-2 sm:px-4 text-center hover:border-blue-500/30 transition-colors"
           >
             <div aria-hidden="true" className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-blue-500/20 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
             <div className="relative font-display font-bold text-2xl sm:text-3xl mb-1 bg-gradient-to-r from-blue-400 to-cyan-400 text-transparent bg-clip-text">{n}</div>
-            <div className="relative text-[10px] tracking-widest uppercase text-slate-400">{l}</div>
+            <div className="relative mx-auto max-w-full text-[9px] leading-tight tracking-wide text-slate-400 sm:text-[10px] sm:tracking-widest">
+              {t(labelKey)}
+            </div>
           </div>
         ))}
       </div>
 
       {/* Tabs (segmented control) */}
-      <div role="tablist" className="inline-flex flex-wrap gap-1 p-1 mb-6 rounded-2xl border border-white/10 bg-white/5">
-        {TABS.map((t) => (
+      <div role="tablist" className="inline-flex w-full flex-nowrap gap-1 p-1 mb-4 rounded-2xl border border-white/10 bg-white/5 sm:mb-6 sm:w-fit sm:flex-wrap">
+        {TABS.map((tab) => (
           <button
-            key={t.id}
+            key={tab.id}
             role="tab"
-            aria-selected={activeTab === t.id}
-            onClick={() => setActiveTab(t.id)}
-            className={`px-5 py-2 rounded-xl text-sm font-medium transition-all ${
-              activeTab === t.id
+            aria-selected={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={`min-w-0 flex-1 whitespace-nowrap px-1 py-2 text-xs rounded-xl font-medium transition-all sm:flex-initial sm:px-5 sm:text-sm ${
+              activeTab === tab.id
                 ? "bg-gradient-to-r from-blue-500/30 to-cyan-400/20 text-white border border-blue-500/40 shadow-[0_4px_16px_rgba(59,130,246,.2)]"
                 : "text-slate-400 border border-transparent hover:text-slate-200"
             }`}
           >
-            {t.label}
+            {t(`resume.tabs.${tab.id}`)}
           </button>
         ))}
       </div>
@@ -61,7 +72,7 @@ function ResumeSection() {
       {/* Content */}
       <div role="tabpanel">
         {timeline && (
-          <div className="relative pl-6 sm:pl-8 space-y-4">
+          <div className="relative pl-5 sm:pl-8 space-y-3 sm:space-y-4">
             <div aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-blue-500/20 to-transparent" />
             {timeline.map((item) => (
               <TimelineItem key={item.title} {...item} />
@@ -71,7 +82,11 @@ function ResumeSection() {
         {activeTab === "cert" && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {CERTIFICATIONS.map((cert) => (
-              <CertCard key={cert.title} {...cert} />
+              <CertCard
+                key={cert.title}
+                {...cert}
+                date={t(`resume.certificationDates.${cert.title}`)}
+              />
             ))}
           </div>
         )}
@@ -84,15 +99,15 @@ function ResumeSection() {
           <FontAwesomeIcon icon={faFilePdf} className="text-blue-400 text-xl" />
         </span>
         <div className="relative">
-          <div className="font-display font-bold text-base sm:text-lg text-white">Télécharger mon CV complet</div>
-          <div className="text-sm mt-1 text-slate-400">Format PDF · Mis à jour {CV_UPDATED}</div>
+          <div className="font-display font-bold text-base sm:text-lg text-white">{t("resume.downloadTitle")}</div>
+          <div className="text-sm mt-1 text-slate-400">PDF · {t("resume.updated")} {CV_UPDATED}</div>
         </div>
         <a
           href={mycv}
-          download
+          download="CV_Achraf_Outamghart.pdf"
           className="relative sm:ml-auto inline-flex items-center gap-2 bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-[0_10px_30px_rgba(59,130,246,.35)] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(59,130,246,.45)] transition-all"
         >
-          Télécharger CV <FontAwesomeIcon icon={faDownload} className="w-4 h-4" />
+          {t("resume.download")} <FontAwesomeIcon icon={faDownload} className="w-4 h-4" />
         </a>
       </div>
     </PageContainer>

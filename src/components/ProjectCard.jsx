@@ -1,11 +1,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { faArrowRight, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
 const linkBase = `inline-flex items-center gap-1.5 rounded-md py-1 text-sm font-medium transition-colors duration-200 ${FOCUS}`;
 
-function ProjectCard({ title, desc, tags = [], gradient, image, categories = [], github, demo }) {
+function ProjectCard({ title, desc, tags = [], gradient, image, categories = [], github, demo, slug }) {
+  const { t } = useLanguage();
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 hover:border-blue-500/40 transition-colors duration-200 motion-reduce:transition-none">
       {/* Cover: the screenshot is the main thing, so it gets real height. Gradient is the fallback. */}
@@ -13,8 +16,9 @@ function ProjectCard({ title, desc, tags = [], gradient, image, categories = [],
         {image && (
           <img
             src={image}
-            alt={`Aperçu du projet ${title}`}
+            alt={`${t("projects.preview")} ${title}`}
             loading="lazy"
+            onError={(event) => { event.currentTarget.style.display = "none"; }}
             className="h-full w-full object-cover object-top"
           />
         )}
@@ -33,16 +37,16 @@ function ProjectCard({ title, desc, tags = [], gradient, image, categories = [],
           </ul>
         )}
 
-        <div className="mt-auto flex items-center gap-5 border-t border-white/10 pt-3.5">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-3.5">
           {demo && (
             <a
               href={demo}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${title} : voir la démo`}
+              aria-label={`${title} : ${t("projects.demoAria")}`}
               className={`${linkBase} text-blue-400 hover:text-blue-300`}
             >
-              <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="w-3 h-3" /> Demo
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="w-3 h-3" /> {t("projects.demo")}
             </a>
           )}
           {github && (
@@ -50,11 +54,20 @@ function ProjectCard({ title, desc, tags = [], gradient, image, categories = [],
               href={github}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${title} : voir le code source`}
+              aria-label={`${title} : ${t("projects.codeAria")}`}
               className={`${linkBase} text-slate-300 hover:text-white`}
             >
-              <FontAwesomeIcon icon={faGithub} className="w-3.5 h-3.5" /> Code
+              <FontAwesomeIcon icon={faGithub} className="w-3.5 h-3.5" /> {t("projects.code")}
             </a>
+          )}
+          {slug && (
+            <Link
+              to={`/projects/${slug}`}
+              aria-label={`${title} : ${t("projects.detailsAria")}`}
+              className={`${linkBase} text-slate-300 hover:text-blue-400`}
+            >
+              {t("projects.details")} <FontAwesomeIcon icon={faArrowRight} className="w-3 h-3" />
+            </Link>
           )}
           {categories[0] && <span className="ml-auto text-xs capitalize text-slate-500">{categories[0]}</span>}
         </div>

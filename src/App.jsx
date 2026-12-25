@@ -9,6 +9,7 @@ import Skills from "./pages/Skills";
 import Projects from "./pages/Projects";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
+import ProjectDetails from "./pages/ProjectDetails";
 
 // Remember the visitor's theme choice (safe if storage is unavailable)
 const getInitialTheme = () => {
@@ -20,12 +21,19 @@ const getInitialTheme = () => {
 };
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [loaderVisible, setLoaderVisible] = useState(true);
+  const [loaderExiting, setLoaderExiting] = useState(false);
   const [darkMode, setDarkMode] = useState(getInitialTheme);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1200);
-    return () => clearTimeout(t);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLoaderVisible(false);
+      return;
+    }
+
+    setLoaderExiting(true);
+    const timeoutId = window.setTimeout(() => setLoaderVisible(false), 250);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -36,17 +44,16 @@ function App() {
     }
   }, [darkMode]);
 
-  if (loading) return <PageLoader />;
-
   return (
     <BrowserRouter>
       {/* the "light" class switches on the light-mode rules in index.css */}
       <div className={darkMode ? "min-h-screen bg-[#050714] text-slate-200" : "light min-h-screen bg-[#F0F4FF] text-slate-800"}>
         <BackgroundEffects />
         <Sidebar darkMode={darkMode} toggleTheme={() => setDarkMode((d) => !d)} />
-        <main className="md:ml-[72px] pb-[68px] md:pb-0 relative z-10">
+        <main className="md:ml-[72px] pb-[calc(68px+env(safe-area-inset-bottom,0px))] md:pb-0 relative z-10">
           <Routes>
             <Route path="/" element={<Home darkMode={darkMode} />} />
+            <Route path="/projects/:slug" element={<ProjectDetails darkMode={darkMode} />} />
             <Route path="/about" element={<About darkMode={darkMode} />} />
             <Route path="/skills" element={<Skills darkMode={darkMode} />} />
             <Route path="/projects" element={<Projects darkMode={darkMode} />} />
@@ -55,6 +62,7 @@ function App() {
           </Routes>
         </main>
       </div>
+      {loaderVisible && <PageLoader darkMode={darkMode} exiting={loaderExiting} />}
     </BrowserRouter>
   );
 }

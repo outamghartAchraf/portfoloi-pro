@@ -1,46 +1,71 @@
-function PageLoader() {
+import { useLanguage } from "../context/LanguageContext";
+
+function PageLoader({ darkMode, exiting }) {
+  const { t } = useLanguage();
+
   return (
     <div
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[999] flex flex-col items-center justify-center gap-8 bg-[#050714] overflow-hidden"
+      className={`fixed inset-0 z-[999] flex items-center justify-center overflow-hidden transition-opacity duration-[250ms] ease-out motion-reduce:transition-none ${
+        darkMode ? "bg-[#050714]" : "bg-[#F0F4FF]"
+      } ${exiting ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
-      {/* keyframes for the progress bar (self-contained) */}
       <style>{`
-        @keyframes loader-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
-        @media (prefers-reduced-motion: reduce) { .loader-bar { animation: none !important; width: 100% !important; opacity: .6; } }
+        @keyframes signature-reveal {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes signature-sweep {
+          from { transform: translateX(-100%); }
+          to { transform: translateX(280%); }
+        }
+        .signature-reveal {
+          opacity: 0;
+          animation: signature-reveal .55s cubic-bezier(.22,1,.36,1) both;
+        }
+        .signature-name { animation-delay: 110ms; }
+        .signature-title { animation-delay: 190ms; }
+        .signature-progress { animation: signature-sweep 1.4s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .signature-reveal, .signature-progress {
+            animation: none;
+            opacity: 1;
+            transform: none;
+          }
+        }
       `}</style>
 
-      {/* background glows */}
-      <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-blue-500/20 blur-[120px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-[15%] right-[20%] w-[240px] h-[240px] rounded-full bg-cyan-400/10 blur-[100px]" />
-
-      {/* logo with orbiting ring */}
-      <div className="relative w-24 h-24 flex items-center justify-center">
-        <div aria-hidden="true" className="absolute inset-0 rounded-full border border-dashed border-blue-500/30 animate-spin motion-reduce:animate-none" style={{ animationDuration: "10s" }} />
-        <div aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-500 border-r-cyan-400/60 animate-spin motion-reduce:animate-none" style={{ animationDuration: "1.2s" }} />
+      <div className="flex w-full max-w-[360px] flex-col items-center px-4 text-center">
         <div
-          className="relative w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black text-white shadow-[0_0_40px_rgba(59,130,246,.45)] animate-pulse motion-reduce:animate-none"
-          style={{ background: "linear-gradient(135deg,#3B82F6,#06B6D4)" }}
+          aria-hidden="true"
+          className={`signature-reveal font-display text-[56px] font-bold leading-none tracking-[-0.09em] sm:text-[72px] ${
+            darkMode ? "text-white" : "text-[#050714]"
+          }`}
         >
-          A
+          A<span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">O.</span>
         </div>
-      </div>
 
-      {/* name + progress bar */}
-      <div className="relative flex flex-col items-center gap-4">
-        <p className="font-display font-bold text-lg tracking-tight text-white">
-          Achraf <span style={{ background: "linear-gradient(135deg,#60A5FA,#06B6D4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Outamghart</span>
+        <p className={`signature-reveal signature-name mt-6 max-w-full text-xs font-medium uppercase tracking-[0.22em] ${
+          darkMode ? "text-white" : "text-slate-900"
+        }`}>
+          Achraf Outamghart
         </p>
 
-        <div className="w-44 h-[3px] rounded-full bg-white/10 overflow-hidden">
-          <div
-            className="loader-bar h-full w-2/5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
-            style={{ animation: "loader-slide 1.4s ease-in-out infinite" }}
-          />
-        </div>
+        <p className={`signature-reveal signature-title mt-2 max-w-full text-[10px] uppercase tracking-[0.2em] ${
+          darkMode ? "text-slate-400" : "text-slate-600"
+        }`}>
+          {t("loader")}
+        </p>
 
-        <p className="font-mono text-[11px] text-slate-400 tracking-[.3em] uppercase">Chargement</p>
+        <div
+          aria-hidden="true"
+          className={`mt-8 h-[2px] w-[120px] overflow-hidden rounded-full ${
+            darkMode ? "bg-white/10" : "bg-slate-900/10"
+          }`}
+        >
+          <div className="signature-progress h-full w-1/3 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400" />
+        </div>
       </div>
     </div>
   );

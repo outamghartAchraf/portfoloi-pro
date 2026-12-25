@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,22 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <meta name="theme-color" content="#050714" />
     <meta name="color-scheme" content="dark light" />
-    <title>Achraf Outamghart — Portfolio</title>
+    <meta name="description" content="Portfolio d'Achraf Outamghart — Développeur Web Full-Stack | Full-Stack Web Developer. Laravel, React, MySQL and modern web development." />
+    <meta name="author" content="Achraf Outamghart" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Achraf Outamghart — Développeur Web Full-Stack | Full-Stack Web Developer" />
+    <meta property="og:description" content="Portfolio d'Achraf Outamghart — Développeur Web Full-Stack spécialisé Laravel & React." />
+    <script>
+      try {
+        const isLightTheme = localStorage.getItem("theme") === "light";
+        document.documentElement.style.backgroundColor = isLightTheme ? "#F0F4FF" : "#050714";
+        document.documentElement.style.colorScheme = isLightTheme ? "light" : "dark";
+      } catch {
+        document.documentElement.style.backgroundColor = "#050714";
+        document.documentElement.style.colorScheme = "dark";
+      }
+    </script>
+    <title>Achraf Outamghart — Développeur Web Full-Stack | Full-Stack Web Developer</title>
   </head>
   <body>
     <div id="root"></div>

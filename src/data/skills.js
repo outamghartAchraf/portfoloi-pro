@@ -3,19 +3,19 @@ export const SKILLS = [
   // Front-End
   {
     category: "frontend",
-    name: "Html5",
+    name: "HTML5",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
     bg: "#1e1e2e",
   },
   {
     category: "frontend",
-    name: "Css3",
+    name: "CSS3",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
     bg: "#1e1e2e",
   },
   {
     category: "frontend",
-    name: "Javascript",
+    name: "JavaScript",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
     bg: "#1e1e2e",
   },
@@ -27,13 +27,13 @@ export const SKILLS = [
   },
   {
     category: "frontend",
-    name: "ReactJS",
+    name: "React",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
     bg: "#1e1e2e",
   },
   {
     category: "frontend",
-    name: "Tailwind",
+    name: "Tailwind CSS",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
     bg: "#1e1e2e",
   },
@@ -53,8 +53,8 @@ export const SKILLS = [
   },
   {
     category: "backend",
-    name: "Node.js",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    name: "API RESTful",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swagger/swagger-original.svg",
     bg: "#1e1e2e",
   },
 
@@ -67,8 +67,8 @@ export const SKILLS = [
   },
   {
     category: "database",
-    name: "MongoDB",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    name: "SQL",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
     bg: "#1e1e2e",
   },
 
@@ -87,7 +87,25 @@ export const SKILLS = [
   },
   {
     category: "agile",
-    name: "Scrum",
+    name: "Postman",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+    bg: "#1e1e2e",
+  },
+  {
+    category: "agile",
+    name: "Jira",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg",
+    bg: "#1e1e2e",
+  },
+  {
+    category: "agile",
+    name: "Trello",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-original.svg",
+    bg: "#1e1e2e",
+  },
+  {
+    category: "agile",
+    name: "Agile / Scrum",
     logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg",
     bg: "#1e1e2e",
   },
@@ -121,5 +139,5 @@ export const SKILL_FILTERS = [
 
 export const MARQUEE_ITEMS = [
   "HTML5", "CSS3", "JavaScript", "Tailwind CSS",
-  "PHP", "Laravel", "React", "MySQL", "MongoDB", "Git", "Scrum",
+  "PHP", "Laravel", "React", "MySQL", "SQL", "Git", "Agile / Scrum",
 ];
