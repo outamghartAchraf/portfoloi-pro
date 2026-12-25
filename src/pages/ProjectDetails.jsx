@@ -51,11 +51,7 @@ function ExternalProjectLink({ href, children, icon, primary = false }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none ${
-        primary
-          ? "bg-gradient-to-r from-blue-500 to-cyan-400 text-white hover:from-blue-400 hover:to-cyan-300"
-          : "border border-white/15 bg-white/5 text-slate-200 hover:border-blue-400/50 hover:bg-white/10"
-      } ${FOCUS}`}
+      className={primary ? "action-primary" : "action"}
     >
       <FontAwesomeIcon icon={icon} className="h-3.5 w-3.5" />
       {children}
@@ -70,7 +66,7 @@ function ProjectNavigationCard({ project, label, direction, titleKey }) {
   return (
     <Link
       to={`/projects/${project.slug}`}
-      className={`group flex min-w-0 items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 transition-[border-color,background-color] duration-200 hover:border-blue-500/40 hover:bg-white/[.08] motion-reduce:transition-none ${FOCUS} ${
+      className={`group flex min-w-0 items-center gap-3 surface surface-interactive p-3 ${FOCUS} ${
         isPrevious ? "" : "sm:flex-row-reverse sm:text-right"
       }`}
     >
@@ -85,7 +81,7 @@ function ProjectNavigationCard({ project, label, direction, titleKey }) {
       </div>
       <span className="min-w-0 flex-1">
         <span className="block text-xs text-slate-400">{label}</span>
-        <span className="mt-1 block line-clamp-2 text-sm font-semibold text-slate-100 group-hover:text-blue-300">
+        <span className="mt-1 block break-words text-sm font-semibold text-slate-100 group-hover:text-blue-300">
           {titleKey}
         </span>
       </span>
@@ -163,27 +159,25 @@ function ProjectDetails({ darkMode }) {
         {labels.back}
       </Link>
 
-      <div className="mb-8 grid items-center gap-8 lg:mb-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8 xl:gap-12">
+      <div className="mb-7 grid items-center gap-5 lg:mb-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-7 xl:gap-10">
         <header className="min-w-0">
           <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-blue-400">
             {typeLabel}
           </p>
           <h1
             id="project-title"
-            className={`font-display break-words bg-gradient-to-r bg-clip-text text-4xl font-bold leading-[1.05] tracking-tight text-transparent sm:text-5xl lg:text-6xl ${
-              darkMode ? "from-blue-300 to-cyan-300" : "from-blue-700 to-cyan-600"
-            }`}
+            className="break-words font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
             {project.name}
           </h1>
-          <p className="mt-4 text-xl font-medium leading-snug text-slate-200 sm:text-2xl">
+          <p className="section-accent mt-3 text-lg font-semibold leading-snug sm:text-xl">
             {item.subtitle}
           </p>
-          <p className="mt-3 max-w-xl text-[15px] leading-7 text-slate-400 sm:text-base">
+          <p className="section-copy mt-3 max-w-prose text-[15px] leading-relaxed sm:text-base">
             {item.summary}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-2.5">
             <ExternalProjectLink href={project.demo} icon={faArrowUpRightFromSquare} primary>
               {labels.liveDemo}
             </ExternalProjectLink>
@@ -193,11 +187,7 @@ function ProjectDetails({ darkMode }) {
           </div>
         </header>
 
-        <div className={`min-w-0 overflow-hidden rounded-2xl border shadow-sm ${
-          darkMode
-            ? "border-white/10 bg-slate-900/50 shadow-black/10"
-            : "border-slate-200 bg-white/70 shadow-[0_14px_40px_rgba(15,23,42,.08)]"
-        }`}>
+        <div className="surface min-w-0 overflow-hidden shadow-[var(--shadow)]">
           <img
             src={project.image}
             alt={project.name}
@@ -209,23 +199,21 @@ function ProjectDetails({ darkMode }) {
         </div>
       </div>
 
-      <div className="space-y-8 sm:space-y-12">
+      <div className="space-y-7 sm:space-y-9">
         {metadata.length > 1 && (
           <ProjectDetailSection id="project-information" title={labels.information} icon={faLayerGroup}>
-            <div className={`overflow-hidden rounded-2xl border ${
-              darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white/80 shadow-sm"
-            }`}>
+            <div className="surface overflow-hidden">
               <dl className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] lg:flex">
                 {metadata.map(({ key, label, value, icon }, index) => (
                   <div
                     key={key}
                     className={`flex min-w-0 items-start gap-3 px-3 py-3 sm:px-4 sm:py-4 lg:flex-1 ${
-                      index > 0 ? "lg:border-l lg:border-white/10" : ""
+                      index > 0 ? "lg:border-l lg:border-[var(--edge)]" : ""
                     }`}
                   >
                     <FontAwesomeIcon icon={icon} aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
                     <div className="min-w-0">
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-[11px]">
+                      <dt className="text-[10px] font-semibold uppercase tracking-[0.09em] section-copy sm:text-[11px]">
                         {label}
                       </dt>
                       <dd className="mt-1 break-words text-sm font-semibold leading-snug text-slate-200">
@@ -239,7 +227,7 @@ function ProjectDetails({ darkMode }) {
           </ProjectDetailSection>
         )}
 
-        <div className={`grid items-start gap-8 ${
+        <div className={`grid items-start gap-6 sm:gap-7 ${
           item.features?.length ? "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : ""
         }`}>
           {item.desc && (
@@ -256,9 +244,7 @@ function ProjectDetails({ darkMode }) {
                 {item.features.map((feature) => (
                   <article
                     key={feature.title}
-                    className={`min-w-0 rounded-2xl border p-4 ${
-                      darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white/80 shadow-sm"
-                    }`}
+                    className="surface min-w-0 p-4"
                   >
                     <h3 className="flex items-start gap-2 font-display text-sm font-semibold leading-snug text-white">
                       <FontAwesomeIcon icon={faCircleCheck} aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
@@ -273,7 +259,7 @@ function ProjectDetails({ darkMode }) {
         </div>
 
         {(stackGroups.length > 0 || project.architecture?.length > 0) && (
-          <div className={`grid items-start gap-8 ${
+          <div className={`grid items-start gap-6 sm:gap-7 ${
             stackGroups.length > 0 && project.architecture?.length > 0 ? "lg:grid-cols-2" : ""
           }`}>
             {stackGroups.length > 0 && (
@@ -282,18 +268,14 @@ function ProjectDetails({ darkMode }) {
                   {stackGroups.map(({ category, technologies }) => (
                     <div
                       key={category}
-                      className={`min-w-0 rounded-2xl border p-4 ${
-                        darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white/80 shadow-sm"
-                      }`}
+                      className="surface min-w-0 p-4"
                     >
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide section-accent">
                         {labels.technologyGroups[category]}
                       </h3>
                       <ul className="mt-2.5 flex flex-wrap gap-2">
                         {technologies.map((technology) => (
-                          <li key={technology} className={`max-w-full break-words rounded-lg px-2.5 py-1 text-xs ${
-                            darkMode ? "bg-white/10 text-slate-200" : "bg-blue-50 text-slate-700"
-                          }`}>
+                          <li key={technology} className="tech-chip max-w-full break-words">
                             {technology}
                           </li>
                         ))}
@@ -306,9 +288,7 @@ function ProjectDetails({ darkMode }) {
 
             {project.architecture?.length > 0 && (
               <ProjectDetailSection id="project-architecture" title={labels.architecture} icon={faDiagramProject}>
-                <div className={`space-y-4 rounded-2xl border p-4 ${
-                  darkMode ? "border-white/10 bg-white/[.03]" : "border-slate-200 bg-white/70"
-                }`} aria-label={labels.architectureFlow}>
+                <div className="surface space-y-4 p-4" aria-label={labels.architectureFlow}>
                   {project.architecture.map((flow, flowIndex) => (
                     <div key={`${flow.join("-")}-${flowIndex}`} className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-3">
                       {flow.map((node, nodeIndex) => (
@@ -339,18 +319,14 @@ function ProjectDetails({ darkMode }) {
           <ProjectDetailSection id="project-challenges" title={labels.challenges} icon={faTriangleExclamation}>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {item.challenge && (
-                <article className={`rounded-2xl border p-4 ${
-                  darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white/80"
-                }`}>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{labels.challenge}</h3>
+                <article className="surface p-4">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide section-copy">{labels.challenge}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.challenge}</p>
                 </article>
               )}
               {item.solution && (
-                <article className={`rounded-2xl border p-4 ${
-                  darkMode ? "border-blue-400/20 bg-blue-500/[.06]" : "border-blue-200 bg-blue-50/70"
-                }`}>
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-blue-400">{labels.solution}</h3>
+                <article className="surface p-4">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide section-accent">{labels.solution}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.solution}</p>
                 </article>
               )}
@@ -362,9 +338,7 @@ function ProjectDetails({ darkMode }) {
           <ProjectDetailSection id="project-learnings" title={labels.learnings} icon={faLightbulb}>
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {item.learnings.map((learning) => (
-                <li key={learning} className={`rounded-xl border p-4 text-sm text-slate-300 ${
-                  darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white/80"
-                }`}>
+                <li key={learning} className="surface p-4 text-sm leading-relaxed text-slate-300">
                   {learning}
                 </li>
               ))}
@@ -379,7 +353,6 @@ function ProjectDetails({ darkMode }) {
               images={project.gallery}
               title={item.title}
               labels={labels}
-              darkMode={darkMode}
             />
           </ProjectDetailSection>
         )}

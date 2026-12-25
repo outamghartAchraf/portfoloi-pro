@@ -32,31 +32,26 @@ function ProjectsGrid() {
       <style>{PROJECTS_CSS}</style>
 
       <SectionHeader
-        num="03"
-        label={t("projects.label")}
         title={t("projects.title")}
         ghost={t("projects.ghost")}
         sub={t("projects.sub")}
       />
 
-      <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 mb-4 sm:mb-8">
-        <div className="min-w-0 w-full overflow-x-auto touch-pan-x scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:contents">
-          <FilterBar
-            ariaLabel={t("filterLabel")}
-            filters={filters}
-            active={activeFilter}
-            onChange={setActiveFilter}
-            className="flex-nowrap sm:flex-wrap [&>button]:shrink-0 sm:[&>button]:shrink"
-          />
-        </div>
-        <p className="self-end text-sm tabular-nums text-slate-400 whitespace-nowrap sm:self-auto" aria-live="polite">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 mb-4 sm:mb-7">
+        <FilterBar
+          ariaLabel={t("filterLabel")}
+          filters={filters}
+          active={activeFilter}
+          onChange={setActiveFilter}
+        />
+        <p className="section-copy ml-auto text-xs font-medium tabular-nums whitespace-nowrap sm:text-sm" aria-live="polite">
           {filteredProjects.length} {filteredProjects.length > 1 ? t("projects.projects") : t("projects.project")}
         </p>
       </div>
 
       {filteredProjects.length > 0 ? (
         // key remounts the grid on filter change so the fade replays
-        <div key={activeFilter} className="projects-in grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div key={activeFilter} className="projects-in grid auto-rows-fr grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {filteredProjects.map((project) => {
             const { key, ...cardProps } = project;
             return (
@@ -64,7 +59,7 @@ function ProjectsGrid() {
                 key={key}
                 {...cardProps}
                 title={t(`projects.items.${key}.title`)}
-                desc={t(`projects.items.${key}.desc`)}
+                summary={t(`projects.items.${key}.summary`)}
               />
             );
           })}

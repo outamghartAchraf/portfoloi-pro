@@ -36,8 +36,7 @@ const HERO_CSS = `
 .hero-rise { animation: hero-rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay: var(--d, 0ms); }
 .hero-marquee-track { animation: hero-marquee 45s linear infinite; }
 .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
-.hero-profile-frame { box-shadow: 0 32px 80px -20px rgba(0,0,0,.55); transition: box-shadow .45s ease; }
-.light main .hero-profile-frame { box-shadow: 0 20px 55px -22px rgba(37,99,235,.28); }
+.hero-profile-frame { box-shadow: var(--shadow); }
 .hero-profile-surface {
   position: relative;
   isolation: isolate;
@@ -56,7 +55,7 @@ const HERO_CSS = `
 }
 .light main .hero-profile-surface::before { opacity: 1; }
 .hero-profile-surface img { position: relative; z-index: 1; }
-.hero-config-card { box-shadow: 0 24px 60px rgba(0,0,0,.5); transition: box-shadow .3s ease; }
+.hero-config-card { box-shadow: 0 16px 36px rgba(0,0,0,.34); transition: box-shadow .3s ease; }
 .light main .hero-config-card { box-shadow: 0 12px 28px rgba(15,23,42,.16); }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .hero-marquee-track, .hero-profile-surface::before, .hero-profile-frame, .hero-config-card { animation: none; transition: none; }
@@ -64,7 +63,7 @@ const HERO_CSS = `
 `;
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
-const PRESS = "active:scale-[0.97] transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out";
+const PRESS = "motion-safe:active:scale-[0.97] motion-reduce:transition-none transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out";
 const delay = (ms) => ({ "--d": `${ms}ms` });
 
 function HomeHeroHybrid() {
@@ -78,10 +77,10 @@ function HomeHeroHybrid() {
       <style>{HERO_CSS}</style>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-1/2 right-[6%] -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-blue-500/15 blur-[120px]" />
+        <div className="absolute top-1/2 right-[6%] -translate-y-1/2 w-[460px] h-[460px] rounded-full bg-blue-500/10 blur-[120px]" />
       </div>
 
-      <PageContainer className="min-h-[calc(100vh-72px)] md:min-h-[calc(100vh-44px)] grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] items-center gap-5 sm:gap-8 lg:gap-16 pt-4 sm:pt-4 md:pt-0 pb-20 sm:pb-12 md:pb-12">
+      <PageContainer className="min-h-[calc(100svh-72px)] md:min-h-[calc(100svh-44px)] grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] items-center gap-4 sm:gap-8 lg:gap-16 pt-4 sm:pt-4 md:pt-0 pb-12 md:pb-16">
         {/* ───────── Left: calm text ───────── */}
         <div className="order-2 lg:order-1 text-center lg:text-left">
           <div className="hero-rise hidden md:block mb-7" style={delay(0)}>
@@ -93,38 +92,38 @@ function HomeHeroHybrid() {
           </div>
 
           <h1
-            className="hero-rise font-display font-extrabold text-white text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-[.95] tracking-[-0.035em] mb-2.5 sm:mb-4"
+            className="hero-rise font-display font-bold text-white text-4xl sm:text-5xl lg:text-6xl xl:text-[5rem] leading-[.94] tracking-[-0.055em] mb-2.5 sm:mb-4"
             style={delay(60)}
           >
             <span className="block">Achraf</span>
             <span className="block">Outamghart</span>
           </h1>
 
-          <p className="hero-rise text-base sm:text-lg lg:text-xl text-slate-300 mb-3 sm:mb-4" style={delay(120)}>
+          <p className="hero-rise section-accent text-sm font-semibold sm:text-lg lg:text-xl mb-3 sm:mb-4" style={delay(120)}>
             {t("hero.role")}
           </p>
 
           <p
-            className="hero-rise text-[14px] sm:text-[15px] leading-[1.55] sm:leading-relaxed text-slate-400 max-w-[480px] mx-auto lg:mx-0 mb-5 sm:mb-8"
+            className="hero-rise section-copy text-sm sm:text-[15px] leading-[1.65] max-w-[480px] mx-auto lg:mx-0 mb-5 sm:mb-8"
             style={delay(180)}
           >
             {t("hero.intro")}
           </p>
 
-          <div className="hero-rise flex flex-wrap gap-2.5 sm:gap-3 justify-center lg:justify-start mb-5 sm:mb-8" style={delay(240)}>
+          <div className="hero-rise flex flex-wrap justify-center gap-2.5 mb-5 max-[359px]:gap-2 sm:mb-8 sm:gap-3 lg:justify-start" style={delay(240)}>
             <Link
               to="/projects"
-              className={`group inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 px-5 sm:px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,.5)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-6px_rgba(59,130,246,.6)] active:translate-y-0 ${PRESS} ${FOCUS}`}
+              className="group action-primary max-[359px]:!px-2.5 max-[359px]:!text-[13px]"
             >
               {t("hero.projects")}
               <FontAwesomeIcon
                 icon={faArrowRight}
-                className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                className="w-3.5 h-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none"
               />
             </Link>
             <Link
               to="/about"
-              className={`inline-flex min-h-11 items-center rounded-xl border border-white/10 bg-white/5 px-5 sm:px-6 py-3 text-sm font-medium text-slate-200 hover:border-blue-500/60 hover:bg-white/10 ${PRESS} ${FOCUS}`}
+              className="action max-[359px]:!px-2.5 max-[359px]:!text-[13px]"
             >
               {t("hero.about")}
             </Link>
@@ -151,7 +150,7 @@ function HomeHeroHybrid() {
             className="hero-rise grid grid-cols-3 gap-1.5 sm:gap-3 pt-4 sm:pt-7 border-t border-white/10 max-w-[480px] mx-auto lg:mx-0"
             style={delay(360)}
           >
-            {STATS.map(([num, labelKey], index) => (
+            {STATS.map(([num, labelKey]) => (
               <div key={labelKey} className="min-w-0 flex flex-col items-center gap-1 text-center">
                 <span className="whitespace-nowrap font-display text-xl sm:text-2xl font-bold tabular-nums text-white">{num}</span>
                 <span className="w-full min-w-0 max-w-full text-center text-[9px] leading-tight text-slate-400 sm:text-[11px] lg:text-sm">
@@ -164,11 +163,11 @@ function HomeHeroHybrid() {
 
         {/* ───────── Right: the ONE bold element (from the first design) ───────── */}
         <figure
-          className="hero-rise relative order-1 mt-12 max-[359px]:mt-10 max-[359px]:w-[142px] lg:order-2 mx-auto lg:mx-0 lg:justify-self-end w-[170px] max-w-full sm:w-[220px] md:mt-0 md:w-[260px] lg:w-full lg:max-w-[420px]"
+          className="hero-rise relative order-1 mt-12 max-[359px]:mt-14 max-[359px]:w-[134px] lg:order-2 mx-auto lg:mx-0 lg:justify-self-end w-[170px] max-w-full sm:w-[220px] md:mt-0 md:w-[260px] lg:w-full lg:max-w-[420px]"
           style={delay(120)}
         >
           {/* gradient frame, kept from v1 (the only place amber appears) */}
-          <div className="hero-profile-frame rounded-[30px] bg-gradient-to-br from-blue-500/80 via-cyan-400/30 to-amber-300/60 p-[1.5px]">
+          <div className="hero-profile-frame rounded-[30px] bg-gradient-to-br from-blue-500/70 via-cyan-400/20 to-amber-300/55 p-px">
             <div className="hero-profile-surface overflow-hidden rounded-[28.5px] lg:aspect-[4/5]">
               <img
                 src={portraitLarge}
@@ -185,7 +184,7 @@ function HomeHeroHybrid() {
           {/* config card, kept from v1, fixed: no awkward line wrap, desktop only */}
           <div
             aria-hidden="true"
-            className="hero-config-card hidden lg:block absolute -bottom-9 -left-14 w-[270px] overflow-hidden rounded-2xl border border-white/15 bg-slate-900/90 backdrop-blur-2xl"
+            className="hero-config-card hidden lg:block absolute -bottom-9 -left-14 w-[270px] overflow-hidden rounded-2xl border border-white/15 bg-slate-900"
           >
             <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />

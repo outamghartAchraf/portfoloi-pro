@@ -4,7 +4,7 @@ import { faChevronLeft, faChevronRight, faXmark } from "@fortawesome/free-solid-
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
 
-function ProjectGallery({ images = [], title, labels, darkMode }) {
+function ProjectGallery({ images = [], title, labels }) {
   const [activeIndex, setActiveIndex] = useState(null);
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
@@ -69,7 +69,7 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
                 setActiveIndex(index);
               }}
               aria-label={`${labels.openImage}: ${alt}`}
-              className={`group overflow-hidden rounded-xl border ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"} ${FOCUS}`}
+              className="surface surface-interactive overflow-hidden"
             >
               <span className="flex aspect-[16/10] items-center justify-center">
                 <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-contain" />
@@ -91,13 +91,13 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
           onClick={(event) => {
             if (event.target === event.currentTarget) closeGallery();
           }}
-          className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center bg-slate-950/95 p-4 open:flex backdrop:backdrop-blur-sm"
+          className="fixed inset-0 m-0 h-[100dvh] max-h-none w-full max-w-none flex-col items-center justify-center bg-slate-950/95 px-4 pb-20 pt-16 open:flex sm:px-16"
         >
           <button
             type="button"
             onClick={closeGallery}
             aria-label={labels.closeImage}
-            className={`absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 ${FOCUS}`}
+            className={`absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 ${FOCUS}`}
           >
             <FontAwesomeIcon icon={faXmark} />
           </button>
@@ -107,18 +107,21 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
               type="button"
               onClick={() => move(-1)}
               aria-label={labels.previousImage}
-              className={`absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:left-6 ${FOCUS}`}
+              className={`absolute bottom-4 left-4 flex h-11 w-11 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:left-6 ${FOCUS}`}
             >
               <FontAwesomeIcon icon={faChevronLeft} />
             </button>
           )}
 
           <span className="sr-only" aria-live="polite">{activeAlt} ({activeIndex + 1}/{images.length})</span>
+          <span aria-hidden="true" className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-white/15 bg-slate-900 px-3 py-2 text-xs font-semibold tabular-nums text-white">
+            {activeIndex + 1} / {images.length}
+          </span>
           <img
             src={activeSrc}
             alt={activeAlt}
             decoding="async"
-            className="max-h-[85vh] max-w-full object-contain"
+            className="max-h-full max-w-full rounded-lg object-contain"
           />
 
           {images.length > 1 && (
@@ -126,7 +129,7 @@ function ProjectGallery({ images = [], title, labels, darkMode }) {
               type="button"
               onClick={() => move(1)}
               aria-label={labels.nextImage}
-              className={`absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:right-6 ${FOCUS}`}
+              className={`absolute bottom-4 right-4 flex h-11 w-11 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/90 text-white hover:bg-slate-800 sm:right-6 ${FOCUS}`}
             >
               <FontAwesomeIcon icon={faChevronRight} />
             </button>

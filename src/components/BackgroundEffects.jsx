@@ -8,7 +8,7 @@ function BackgroundEffects() {
   return (
     <>
       {ORBS.map((o) => (
-        <div key={o.color} className={`motion-reduce:!animate-none fixed rounded-full pointer-events-none z-0 blur-[80px] opacity-35 ${o.cls}`} style={{ background: `radial-gradient(circle,${o.color},transparent 70%)`, animation: o.anim }} />
+        <div key={o.color} className={`motion-reduce:!animate-none fixed rounded-full pointer-events-none z-0 blur-[80px] opacity-20 ${o.cls}`} style={{ background: `radial-gradient(circle,${o.color},transparent 70%)`, animation: o.anim }} />
       ))}
       <div className="fixed inset-0 z-0 pointer-events-none" style={{ backgroundImage: "linear-gradient(rgba(59,130,246,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.04) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
     </>
