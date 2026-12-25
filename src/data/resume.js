@@ -1,5 +1,5 @@
 import {
-  faGraduationCap, faBookOpen, faRocket, faTrophy,
+  faGraduationCap, faBookOpen, faTrophy,
   faGlobe, faBolt, faPalette,
 } from "@fortawesome/free-solid-svg-icons";
 
@@ -18,7 +18,6 @@ export const EDUCATION = [
 ];
 
 export const EXPERIENCE = [
-  { icon: faRocket, title: "Développeur Full-Stack Freelance", org: "Indépendant", date: "2024 - Présent", desc: "Conception et livraison de solutions web modernes.", tags: ["React", "Laravel", "Tailwind"] },
   { icon: faTrophy, title: "Développeur Web Front-End (Stage)", org: "Training Edge Consulting, Béni Mellal", date: "Mars 2023 - Mai 2023", desc: "Développement et amélioration de l'interface utilisateur d'un site web d'entreprise avec React.js, intégration de composants UI réutilisables et livraison d'un portfolio responsive.", tags: ["React.js", "UI Components", "Responsive"] },
 ];
 

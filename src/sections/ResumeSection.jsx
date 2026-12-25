@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faFilePdf } from "@fortawesome/free-solid-svg-icons";
+import { faDownload, faFilePdf, faRocket } from "@fortawesome/free-solid-svg-icons";
 import SectionHeader from "../components/SectionHeader";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE, TABS } from "../data/resume";
 import TimelineItem from "../components/TimelineItem";
@@ -21,6 +21,7 @@ const CV_UPDATED = "2026";
 function ResumeSection() {
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState("edu");
+  const projectWork = t("resume.projectWork");
   function handleTabKey(event, index) {
     const destinations = {
       ArrowLeft: (index + TABS.length - 1) % TABS.length,
@@ -65,7 +66,7 @@ function ResumeSection() {
       </div>
 
       {/* Tabs (segmented control) */}
-      <div role="tablist" aria-label={t("resume.label")} className="inline-flex w-full flex-nowrap gap-1 p-1 mb-4 rounded-2xl border border-white/10 bg-white/5 sm:mb-6 sm:w-fit sm:flex-wrap">
+      <div role="tablist" aria-label={t("resume.label")} className="inline-flex w-full scroll-mt-16 md:scroll-mt-0 flex-nowrap gap-1 p-1 mb-4 rounded-2xl border border-white/10 bg-white/5 sm:mb-6 sm:w-fit sm:flex-wrap">
         {TABS.map((tab, index) => (
           <button
             key={tab.id}
@@ -76,7 +77,7 @@ function ResumeSection() {
             onKeyDown={(event) => handleTabKey(event, index)}
             aria-selected={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`min-w-0 flex-1 whitespace-nowrap px-1 py-2 text-xs rounded-xl font-medium transition-all sm:flex-initial sm:px-5 sm:text-sm ${
+            className={`min-w-0 flex-1 scroll-mt-16 md:scroll-mt-0 whitespace-nowrap px-1 py-2 text-xs rounded-xl font-medium transition-all sm:flex-initial sm:px-5 sm:text-sm ${
               activeTab === tab.id
                 ? "bg-gradient-to-r from-blue-500/30 to-cyan-400/20 text-white border border-blue-500/40 shadow-[0_4px_16px_rgba(59,130,246,.2)]"
                 : "text-slate-400 border border-transparent hover:text-slate-200"
@@ -92,9 +93,26 @@ function ResumeSection() {
         {timeline && (
           <div className="relative pl-5 sm:pl-8 space-y-3 sm:space-y-4">
             <div aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-blue-500/20 to-transparent" />
-            {timeline.map((item) => (
-              <TimelineItem key={item.title} {...item} />
-            ))}
+            {activeTab === "exp" && (
+              <section aria-label={projectWork.type}>
+                <TimelineItem
+                  icon={faRocket}
+                  title={projectWork.title}
+                  org={projectWork.type}
+                  date={projectWork.date}
+                  desc={projectWork.desc}
+                  tags={["Laravel", "React", "PHP", "JavaScript", "MySQL"]}
+                />
+              </section>
+            )}
+            <section
+              aria-label={activeTab === "edu" ? t("resume.tabs.edu") : t("resume.professionalExperience")}
+              className="space-y-3 sm:space-y-4"
+            >
+              {timeline.map((item) => (
+                <TimelineItem key={item.title} {...item} />
+              ))}
+            </section>
           </div>
         )}
         {activeTab === "cert" && (

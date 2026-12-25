@@ -305,8 +305,14 @@ export const translations = {
         "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)": { title: "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)", desc: "Formation full-stack orientée projets et génie logiciel.", org: "ISTA NTIC, Béni Mellal", date: "2021 - 2023", tags: ["HTML/CSS", "JavaScript", "React", "Laravel", "MySQL", "Scrum"] },
         "1ère année universitaire, Sciences Mathématiques et Informatique": { title: "1ère année universitaire, Sciences Mathématiques et Informatique", desc: "Base solide en algorithmique, logique et mathématiques appliquées.", org: "FP Béni Mellal, USMS", date: "2019 - 2020", tags: ["Algorithmique", "Logique", "Mathématiques"] },
       },
+      projectWork: {
+        title: "Développeur Full Stack",
+        type: "Projets personnels et académiques",
+        date: "2024 – Aujourd’hui",
+        desc: "Développement d’applications web responsives et d’API REST dans le cadre de projets personnels et académiques, avec Laravel, React, PHP, JavaScript et MySQL.",
+      },
+      professionalExperience: "Expérience professionnelle",
       experienceItems: {
-        "Développeur Full-Stack Freelance": { title: "Développeur Full-Stack Freelance", desc: "Conception et livraison de solutions web modernes.", org: "Indépendant", date: "2024 - Présent", tags: ["React", "Laravel", "Tailwind"] },
         "Développeur Web Front-End (Stage)": { title: "Développeur Web Front-End (Stage)", desc: "Développement et amélioration de l'interface utilisateur d'un site web d'entreprise avec React.js, intégration de composants UI réutilisables et livraison d'un portfolio responsive.", org: "Training Edge Consulting, Béni Mellal", date: "Mars 2023 - Mai 2023", tags: ["React.js", "UI Components", "Responsive"] },
       },
       certificationDates: {
@@ -646,8 +652,14 @@ export const translations = {
         "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)": { title: "Specialized Digital Development Technician Diploma (Full-Stack Option)", desc: "Project-oriented full-stack training and software engineering.", org: "ISTA NTIC, Béni Mellal", date: "2021 - 2023", tags: ["HTML/CSS", "JavaScript", "React", "Laravel", "MySQL", "Scrum"] },
         "1ère année universitaire, Sciences Mathématiques et Informatique": { title: "1st Year University Studies, Mathematical Sciences & Computer Science", desc: "Strong foundation in algorithms, logic, and applied mathematics.", org: "FP Béni Mellal, USMS", date: "2019 - 2020", tags: ["Algorithms", "Logic", "Mathematics"] },
       },
+      projectWork: {
+        title: "Full-Stack Developer",
+        type: "Personal & Academic Projects",
+        date: "2024 – Present",
+        desc: "Developing responsive web applications and REST APIs through personal and academic projects using Laravel, React, PHP, JavaScript, and MySQL.",
+      },
+      professionalExperience: "Professional experience",
       experienceItems: {
-        "Développeur Full-Stack Freelance": { title: "Freelance Full-Stack Developer", desc: "Design and delivery of modern web solutions.", org: "Independent", date: "2024 - Present", tags: ["React", "Laravel", "Tailwind"] },
         "Développeur Web Front-End (Stage)": { title: "Front-End Web Developer (Internship)", desc: "Developed and enhanced a corporate website UI with React.js, integrated reusable UI components, and delivered a modern responsive client portfolio.", org: "Training Edge Consulting, Béni Mellal", date: "March 2023 - May 2023", tags: ["React.js", "UI Components", "Responsive"] },
       },
       certificationDates: {
