@@ -15,8 +15,18 @@ body,
 	padding: 0;
 }
 
-body {
-	min-width: 320px;
+@media (prefers-reduced-motion: reduce) {
+	html, .scroll-smooth {
+		scroll-behavior: auto;
+	}
+}
+
+.light .mobile-nav a { color: #475569; }
+.light .mobile-nav a[aria-current] { color: #1d4ed8; }
+
+main :is(a, button).from-blue-500.to-cyan-400 {
+	background-image: linear-gradient(to right, #1d4ed8, #0e7490);
+	color: white;
 }
 
 * {
@@ -117,10 +127,10 @@ svg {
 :where(.light main) .text-slate-200 { color: #1e293b; }
 :where(.light main) .text-slate-300 { color: #334155; }
 :where(.light main) .text-slate-400 { color: #475569; }
-:where(.light main) .text-slate-500 { color: #64748b; }
+:where(.light main) .text-slate-500 { color: #475569; }
 :where(.light main) .text-slate-600 { color: #64748b; }
 :where(.light main) .text-blue-300  { color: #1d4ed8; }
-:where(.light main) .text-blue-400  { color: #2563eb; }
+:where(.light main) .text-blue-400  { color: #1d4ed8; }
 :where(.light main) .text-emerald-400 { color: #047857; }
 
 /* white text on solid blue gradient buttons stays white */

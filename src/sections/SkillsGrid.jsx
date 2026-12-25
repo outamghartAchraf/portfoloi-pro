@@ -34,7 +34,7 @@ function groupByCategory(skills) {
   return [...groups.entries()];
 }
 
-const GRID = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-2.5 sm:gap-3";
+const GRID = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6 gap-2.5 sm:gap-3";
 
 function SkillsGrid() {
   const { t } = useLanguage();
@@ -49,23 +49,19 @@ function SkillsGrid() {
       <style>{SKILLS_CSS}</style>
 
       <SectionHeader
-        num="02"
-        label={t("skills.label")}
         title={t("skills.title")}
         ghost={t("skills.ghost")}
         sub={t("skills.sub")}
       />
 
-      <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-3 mb-4 sm:mb-8">
-        <div className="min-w-0 w-full overflow-x-auto touch-pan-x scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:contents">
-          <FilterBar
-            filters={filters}
-            active={activeFilter}
-            onChange={setActiveFilter}
-            className="flex-nowrap sm:flex-wrap [&>button]:shrink-0 sm:[&>button]:shrink"
-          />
-        </div>
-        <p className="self-end text-sm tabular-nums text-slate-400 whitespace-nowrap sm:self-auto" aria-live="polite">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 mb-4 sm:mb-7">
+        <FilterBar
+          ariaLabel={t("filterLabel")}
+          filters={filters}
+          active={activeFilter}
+          onChange={setActiveFilter}
+        />
+        <p className="section-copy ml-auto text-xs font-medium tabular-nums whitespace-nowrap sm:text-sm" aria-live="polite">
           {filteredSkills.length} {filteredSkills.length > 1 ? t("skills.technologies") : t("skills.technology")}
         </p>
       </div>
@@ -74,11 +70,11 @@ function SkillsGrid() {
       <div key={activeFilter} className="skills-in">
         {activeFilter === "all" ? (
           // "All": grouped, so the category is stated once instead of on every card
-          <div className="flex flex-col gap-9">
+          <div className="flex flex-col gap-7 sm:gap-9">
             {groupByCategory(filteredSkills).map(([category, items]) => (
               <section key={category} aria-label={categoryLabel(category, filters)}>
-                <div className="flex items-center gap-3 mb-4">
-                  <h3 className="text-sm font-semibold text-slate-200">{categoryLabel(category, filters)}</h3>
+                <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                  <h2 className="font-display text-lg font-semibold text-white">{categoryLabel(category, filters)}</h2>
                   <span className="text-xs tabular-nums text-slate-500">{items.length}</span>
                   <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
                 </div>

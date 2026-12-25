@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Link, Routes, Route } from "react-router-dom";
+import RouteEffects from "./components/RouteEffects";
+import { useLanguage } from "./context/LanguageContext";
 import Sidebar from "./components/Sidebar";
 import PageLoader from "./components/PageLoader";
 import BackgroundEffects from "./components/BackgroundEffects";
@@ -20,6 +22,19 @@ const getInitialTheme = () => {
   }
 };
 
+function MissingPage() {
+  const { t } = useLanguage();
+  return (
+    <div className="px-4 py-24 text-center">
+      <h1 className="font-display text-3xl font-bold text-white">404 · {t("missingPage")}</h1>
+      <div className="mt-6 flex justify-center gap-6 text-blue-400 underline">
+        <Link to="/">{t("nav.home")}</Link>
+        <Link to="/projects">{t("nav.projects")}</Link>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [loaderVisible, setLoaderVisible] = useState(true);
   const [loaderExiting, setLoaderExiting] = useState(false);
@@ -37,6 +52,10 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const root = document.documentElement;
+    root.style.colorScheme = darkMode ? "dark" : "light";
+    root.style.backgroundColor = darkMode ? "#050714" : "#F0F4FF";
+    document.querySelector('meta[name="theme-color"]').content = root.style.backgroundColor;
     try {
       localStorage.setItem("theme", darkMode ? "dark" : "light");
     } catch {
@@ -46,8 +65,9 @@ function App() {
 
   return (
     <BrowserRouter>
+      <RouteEffects />
       {/* the "light" class switches on the light-mode rules in index.css */}
-      <div className={darkMode ? "min-h-screen bg-[#050714] text-slate-200" : "light min-h-screen bg-[#F0F4FF] text-slate-800"}>
+      <div className={darkMode ? "portfolio min-h-screen bg-[#050714] text-slate-200" : "portfolio light min-h-screen bg-[#F0F4FF] text-slate-800"}>
         <BackgroundEffects />
         <Sidebar darkMode={darkMode} toggleTheme={() => setDarkMode((d) => !d)} />
         <main className="md:ml-[72px] pb-[calc(68px+env(safe-area-inset-bottom,0px))] md:pb-0 relative z-10">
@@ -58,7 +78,8 @@ function App() {
             <Route path="/skills" element={<Skills darkMode={darkMode} />} />
             <Route path="/projects" element={<Projects darkMode={darkMode} />} />
             <Route path="/resume" element={<Resume darkMode={darkMode} />} />
-            <Route path="/contact" element={<Contact darkMode={darkMode} />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<MissingPage />} />
           </Routes>
         </main>
       </div>

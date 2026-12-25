@@ -26,7 +26,7 @@ const ABOUT_CSS = `
 `;
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400";
-const PRESS = "active:scale-[0.97] transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out";
+const PRESS = "motion-safe:active:scale-[0.97] motion-reduce:transition-none transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out";
 const delay = (ms) => ({ "--d": `${ms}ms` });
 
 function AboutHeroHybrid() {
@@ -47,20 +47,18 @@ function AboutHeroHybrid() {
       <style>{ABOUT_CSS}</style>
 
       <SectionHeader
-        num="01"
-        label={t("about.label")}
         title={t("about.title")}
         ghost={t("about.ghost")}
         sub={t("about.sub")}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-6 sm:gap-8 lg:gap-16 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-6 sm:gap-8 lg:gap-12 items-center">
         {/* ───────── The ONE bold element (from the first design): framed profile card ───────── */}
         <div className="about-rise mx-auto w-full max-w-[400px] lg:max-w-none" style={delay(0)}>
-          <div className="rounded-[28px] bg-gradient-to-br from-blue-500/60 via-white/10 to-cyan-400/40 p-[1.5px] shadow-[0_32px_80px_-20px_rgba(0,0,0,.5)]">
-            <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[26.5px] bg-slate-900/90 px-4 py-5 sm:px-6 sm:py-7 lg:gap-5 lg:px-8 lg:py-9">
+          <div className="rounded-[28px] bg-gradient-to-br from-blue-500/45 via-white/10 to-cyan-400/30 p-[1.5px] shadow-[var(--shadow)]">
+            <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-[26.5px] bg-slate-900 px-4 py-5 sm:px-6 sm:py-7 lg:gap-5 lg:px-8 lg:py-9">
               {/* glow behind the content (decorative) */}
-              <div aria-hidden="true" className="pointer-events-none absolute -top-16 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-500/20 blur-[90px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -top-16 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[90px]" />
 
               {/* avatar with ring */}
               <div className="relative z-10 mt-0 lg:mt-2">
@@ -69,7 +67,7 @@ function AboutHeroHybrid() {
                   className="pointer-events-none absolute inset-[-16px] animate-spin rounded-full border border-dashed border-blue-500/30 motion-reduce:animate-none"
                   style={{ animationDuration: "18s" }}
                 >
-                  <span className="absolute left-1/2 top-2 h-2 w-2 -translate-x-1/2 rounded-full bg-blue-500 shadow-[0_0_12px_#3B82F6]" />
+                  <span className="absolute left-1/2 top-2 h-2 w-2 -translate-x-1/2 rounded-full bg-blue-500 " />
                 </div>
                 <img
                   src={profileImg}
@@ -117,10 +115,10 @@ function AboutHeroHybrid() {
             {t("about.professionalHeading")}
           </h2>
 
-          <p className="mx-auto mb-3 max-w-[560px] text-[14px] leading-[1.65] text-slate-400 sm:text-[15px] lg:mx-0">
+          <p className="mx-auto mb-3 max-w-[560px] section-copy text-[14px] leading-[1.65] sm:text-[15px] lg:mx-0">
             {introBeforeName}<strong className={strong}>Achraf Outamghart</strong>{introAfterName}
           </p>
-          <p className="mx-auto mb-5 max-w-[560px] text-[14px] leading-[1.65] text-slate-400 sm:text-[15px] sm:mb-8 lg:mx-0">
+          <p className="mx-auto mb-5 max-w-[560px] section-copy text-[14px] leading-[1.65] sm:text-[15px] sm:mb-8 lg:mx-0">
             {t("about.passion")}
           </p>
 
@@ -139,14 +137,14 @@ function AboutHeroHybrid() {
           <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
             <Link
               to="/contact"
-              className={`group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_-6px_rgba(59,130,246,.5)] hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-6px_rgba(59,130,246,.6)] active:translate-y-0 sm:px-6 sm:py-3.5 ${PRESS} ${FOCUS}`}
+              className="group action-primary"
             >
               {t("about.contact")}
-              <FontAwesomeIcon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+              <FontAwesomeIcon icon={faArrowRight} className="h-3.5 w-3.5 transition-transform duration-200 ease-out motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none" />
             </Link>
             <Link
               to="/projects"
-              className={`inline-flex min-h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200 hover:border-blue-500/60 hover:bg-white/10 sm:px-6 sm:py-3.5 ${PRESS} ${FOCUS}`}
+              className="action"
             >
               {t("about.projects")}
             </Link>

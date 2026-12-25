@@ -1,5 +1,12 @@
 export const translations = {
   fr: {
+    filterLabel: "Filtres",
+    technologyNames: {
+      "Architecture Logicielle": "Architecture logicielle",
+      Algorithmique: "Algorithmique",
+      "Component Architecture": "Architecture des composants",
+    },
+    missingPage: "Page introuvable",
     nav: {
       home: "Accueil",
       about: "À propos",
@@ -71,6 +78,7 @@ export const translations = {
       all: "Tous",
       web: "Web",
       fullstack: "Full-Stack",
+      backend: "Back-End",
       frontend: "Front-End",
       mobile: "Mobile",
       empty: "Aucun projet dans cette catégorie pour le moment.",
@@ -151,7 +159,7 @@ export const translations = {
       items: {
         linkup: {
           title: "LinkUp — Écosystème de Réseau Professionnel (Clone LinkedIn)",
-          desc: "Application web monolithique sous Laravel 12 et MySQL (TiDB Cloud) intégrant un fil d'actualité paginé, des interactions sociales complètes (likes, commentaires, reposts avec référence d'origine), des profils publics éditables, un système d'abonnement (follow/unfollow) et des signets privés. Conçue selon les principes SOLID (Form Requests, Policies, directives Blade @can) avec compression d'images WebP à la volée.",
+          desc: "Dans le monolithe Laravel 12, Blade affiche un fil paginé et MySQL (TiDB Cloud) conserve les publications. J’ai intégré ImageDataUriService à la création des posts pour encoder les images en WebP et aligné la limite d’envoi du formulaire sur la validation serveur.",
           subtitle: "Plateforme de réseau professionnel",
           summary: "Une plateforme full-stack permettant de créer un profil professionnel, de partager du contenu et de développer son réseau.",
           features: [
@@ -165,7 +173,7 @@ export const translations = {
         },
         bde_events: {
           title: "BDE Events — La Billetterie du Campus ENAA",
-          desc: "Plateforme full-stack de gestion d'événements et de billetterie universitaire sous Laravel et MySQL (TiDB Cloud) avec authentification par rôles (Étudiant / Admin), inscription en ligne, suivi des places disponibles et tableaux de bord dédiés.",
+          desc: "Laravel et MySQL (TiDB Cloud) séparent les parcours étudiant et administrateur. J’ai ajouté la pagination des événements avec le nombre d’inscriptions pour afficher les disponibilités côté étudiant.",
           subtitle: "Plateforme de gestion d’événements et de billetterie universitaire",
           summary: "Le BDE organise ses événements et les étudiants s’y inscrivent et consultent leurs billets.",
           features: [
@@ -180,7 +188,7 @@ export const translations = {
         },
         libcore: {
           title: "LibCore — Système de Gestion de Bibliothèque (PHP OOP)",
-          desc: "Architecture backend orientée objet en PHP (héritage, encapsulation, classes abstraites, polymorphisme Étudiant/Professeur) modélisée sous UML (Use Case, Classes, ERD) avec interface console interactive.",
+          desc: "Dans cette application PHP en ligne de commande, j’ai regroupé les opérations sur les membres dans MemberService. La modélisation UML décrit les rôles et les règles d’emprunt propres aux étudiants et aux professeurs.",
           subtitle: "Système de gestion de bibliothèque orienté objet",
           summary: "Gérez les livres, les membres et les emprunts d’une bibliothèque depuis une interface en ligne de commande.",
           features: [
@@ -194,7 +202,7 @@ export const translations = {
         },
         gamevault: {
           title: "GameVault — Boutique de Jeux Vidéo",
-          desc: "Application e-commerce front-end dynamique avec catalogue filtrable (Action, RPG, FPS), recherche en temps réel, gestion complète du panier persisté via LocalStorage et design responsive Mobile-First.",
+          desc: "J’ai ajouté le tri au catalogue JavaScript pour comparer les jeux. La recherche et les filtres par genre complètent le parcours, et le panier persiste dans localStorage.",
           subtitle: "Boutique de jeux vidéo côté client",
           summary: "Parcourez et recherchez des jeux, puis retrouvez votre panier enregistré dans le navigateur.",
           features: [
@@ -206,7 +214,7 @@ export const translations = {
         },
         nutriflow: {
           title: "NutriFlow — Coach Nutrition & Wellness",
-          desc: "Application web dynamique connectée à une API de recettes (Fetch async/await) avec recherche instantanée, Nutri-Badges caloriques automatiques, calcul du cumul journalier en LocalStorage et grille responsive en SASS.",
+          desc: "J’ai implémenté la gestion des favoris dans le service de stockage JavaScript. L’application interroge une API de recettes via Fetch et conserve le suivi calorique quotidien dans localStorage.",
           subtitle: "Découverte de recettes et suivi nutritionnel",
           summary: "Recherchez des recettes via une API externe, consultez leurs repères caloriques et suivez votre apport quotidien.",
           features: [
@@ -217,7 +225,7 @@ export const translations = {
         },
         arenasync: {
           title: "ArenaSync — Gestionnaire de Tournois Sportifs",
-          desc: "Application React modulaire permettant la navigation entre tournois, le filtrage dynamique par sport, la gestion des participants via props et l'affichage adaptatif des statuts (Skeleton loaders, badges dynamiques).",
+          desc: "J’ai ajouté la validation du formulaire React et la mise à jour de la liste des participants du tournoi sélectionné. Les composants partagent les données via props et filtrent les tournois par sport.",
           subtitle: "Gestionnaire de tournois sportifs",
           summary: "Parcourez les tournois, filtrez-les par sport et consultez les participants et leurs statuts.",
           features: [
@@ -228,7 +236,7 @@ export const translations = {
         },
         flowstate: {
           title: "FlowState — Dashboard de Productivité",
-          desc: "Tableau de bord modulaire en JavaScript ES6 intégrant un gestionnaire de tâches (CRUD, validation Regex, LocalStorage), un minuteur Pomodoro (25/5 min) et une gestion complète des états UI.",
+          desc: "J’ai ajouté la modification des tâches au tableau de bord ES6. Les modules séparent la gestion des tâches, le rendu et le minuteur Pomodoro, avec persistance des tâches dans localStorage.",
           subtitle: "Tableau de bord de productivité",
           summary: "Gérez vos tâches et vos sessions Pomodoro dans un tableau de bord qui enregistre les tâches localement.",
           features: [
@@ -239,7 +247,7 @@ export const translations = {
         },
         antisaturator: {
           title: "Anti-Saturator — Dispatcher Intelligent",
-          desc: "Application web dynamique d'aide à la décision calculant la tâche prioritaire selon le niveau d'énergie de l'utilisateur via un algorithme de score pondéré, validation Regex et mode Focus.",
+          desc: "J’ai organisé les styles Sass du mode Focus et les mixins responsive. Un score pondéré classe les tâches selon le niveau d’énergie disponible.",
           subtitle: "Outil de priorisation des tâches selon l’énergie",
           summary: "Priorisez les tâches grâce à un score pondéré basé sur votre niveau d’énergie.",
           features: [
@@ -250,7 +258,7 @@ export const translations = {
         },
         travel_stories: {
           title: "Travel Stories — Blog & Récits de Voyage",
-          desc: "Application web Mobile-First de découverte de récits de voyage immersifs avec filtres thématiques, gestion des favoris, profil utilisateur et mode sombre.",
+          desc: "L’interface Mobile-First permet de filtrer les récits par thème et de retrouver les favoris. La navigation et les cartes s’adaptent aux petits écrans et au mode sombre.",
           subtitle: "Plateforme mobile de récits de voyage",
           summary: "Parcourez des récits par thème, gérez vos favoris et consultez les profils.",
           features: [
@@ -261,7 +269,7 @@ export const translations = {
         },
         viator: {
           title: "Viator — Activités Touristiques",
-          desc: "Conception UI/UX sur Figma et intégration front-end responsive d'une plateforme de réservation d'activités touristiques conforme aux normes W3C et WCAG.",
+          desc: "J’ai relié la page d’accueil au catalogue d’activités. L’interface responsive traduit les maquettes Figma en pages HTML et CSS avec Tailwind.",
           subtitle: "Interface de réservation d’activités touristiques",
           summary: "Un concept conçu sur Figma puis intégré en interface web responsive pour les activités touristiques.",
           features: [
@@ -297,8 +305,14 @@ export const translations = {
         "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)": { title: "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)", desc: "Formation full-stack orientée projets et génie logiciel.", org: "ISTA NTIC, Béni Mellal", date: "2021 - 2023", tags: ["HTML/CSS", "JavaScript", "React", "Laravel", "MySQL", "Scrum"] },
         "1ère année universitaire, Sciences Mathématiques et Informatique": { title: "1ère année universitaire, Sciences Mathématiques et Informatique", desc: "Base solide en algorithmique, logique et mathématiques appliquées.", org: "FP Béni Mellal, USMS", date: "2019 - 2020", tags: ["Algorithmique", "Logique", "Mathématiques"] },
       },
+      projectWork: {
+        title: "Développeur Full Stack",
+        type: "Projets personnels et académiques",
+        date: "2024 – Aujourd’hui",
+        desc: "Développement d’applications web responsives et d’API REST dans le cadre de projets personnels et académiques, avec Laravel, React, PHP, JavaScript et MySQL.",
+      },
+      professionalExperience: "Expérience professionnelle",
       experienceItems: {
-        "Développeur Full-Stack Freelance": { title: "Développeur Full-Stack Freelance", desc: "Conception et livraison de solutions web modernes.", org: "Indépendant", date: "2024 - Présent", tags: ["React", "Laravel", "Tailwind"] },
         "Développeur Web Front-End (Stage)": { title: "Développeur Web Front-End (Stage)", desc: "Développement et amélioration de l'interface utilisateur d'un site web d'entreprise avec React.js, intégration de composants UI réutilisables et livraison d'un portfolio responsive.", org: "Training Edge Consulting, Béni Mellal", date: "Mars 2023 - Mai 2023", tags: ["React.js", "UI Components", "Responsive"] },
       },
       certificationDates: {
@@ -327,11 +341,19 @@ export const translations = {
       subjectPlaceholder: "Votre sujet",
       messageLabel: "Message",
       messagePlaceholder: "Parlez-moi de votre opportunité ou de votre projet...",
-      send: "Envoyer",
-      sent: "Votre application mail s'est ouverte, il ne reste qu'à envoyer.",
+      phone: "Téléphone",
+      send: "Ouvrir la messagerie",
+      mailHint: "Si rien ne s’ouvre, copiez l’adresse e-mail et envoyez votre message manuellement.",
     },
   },
   en: {
+    filterLabel: "Filters",
+    technologyNames: {
+      "Architecture Logicielle": "Software Architecture",
+      Algorithmique: "Algorithms",
+      "Component Architecture": "Component Architecture",
+    },
+    missingPage: "Page not found",
     nav: {
       home: "Home",
       about: "About",
@@ -353,7 +375,7 @@ export const translations = {
       intro: "I build modern, responsive web applications and REST APIs, turning ideas into reliable digital solutions. Based in Morocco and open to local and remote opportunities.",
       projects: "View my projects",
       about: "About me",
-      download: "Download CV",
+      download: "Download CV (FR)",
       location: "Morocco · Remote",
       stats: ["Years of Coding", "Projects", "Technologies"],
     },
@@ -403,6 +425,7 @@ export const translations = {
       all: "All",
       web: "Web",
       fullstack: "Full-Stack",
+      backend: "Back-End",
       frontend: "Front-End",
       mobile: "Mobile",
       empty: "No projects in this category at the moment.",
@@ -483,7 +506,7 @@ export const translations = {
       items: {
         linkup: {
           title: "LinkUp — Professional Networking Ecosystem (LinkedIn Clone)",
-          desc: "Monolithic web application built with Laravel 12 and MySQL (TiDB Cloud) featuring a paginated news feed, full social interactions (likes, comments, reposts with original source reference), editable public profiles, a follow/unfollow system, and private bookmarks. Engineered following SOLID principles (Form Requests, Policies, Blade @can directives) with on-the-fly WebP image compression.",
+          desc: "In this Laravel 12 monolith, Blade renders a paginated feed and MySQL (TiDB Cloud) stores posts. I integrated ImageDataUriService into post creation to encode uploads as WebP and aligned the form’s file size limit with server validation.",
           subtitle: "Professional Networking Platform",
           summary: "A full-stack networking platform to create professional profiles, share content, and connect with others.",
           features: [
@@ -497,7 +520,7 @@ export const translations = {
         },
         bde_events: {
           title: "BDE Events — ENAA Campus Ticketing Platform",
-          desc: "Full-stack university event management and ticketing platform built with Laravel and MySQL (TiDB Cloud) featuring role-based authentication (Student / Admin), online registration, real-time seat availability tracking, and dedicated dashboards.",
+          desc: "The Laravel and MySQL (TiDB Cloud) application separates student and admin workflows. I added pagination with registration counts to the student event list to show availability.",
           subtitle: "Campus Events & Ticketing Platform",
           summary: "The BDE manages campus events while students register and access their tickets.",
           features: [
@@ -512,7 +535,7 @@ export const translations = {
         },
         libcore: {
           title: "LibCore — Library Management System (PHP OOP)",
-          desc: "Object-oriented backend architecture in PHP (inheritance, encapsulation, abstract classes, Student/Professor polymorphism) modeled with UML (Use Case, Class, ERD diagrams) and an interactive console interface.",
+          desc: "I grouped member operations in a MemberService for this PHP command-line application. UML models describe the roles and borrowing rules for students and teachers.",
           subtitle: "Object-Oriented Library Management System",
           summary: "Manage library books, members, and loans through a command-line interface.",
           features: [
@@ -526,7 +549,7 @@ export const translations = {
         },
         gamevault: {
           title: "GameVault — Video Game Store",
-          desc: "Dynamic front-end e-commerce application featuring a filterable catalog (Action, RPG, FPS), real-time search, full shopping cart persistence via LocalStorage, and a Mobile-First responsive design.",
+          desc: "I added sorting to the JavaScript catalog so shoppers can compare games. Search and genre filters narrow the results, and localStorage keeps the cart between visits.",
           subtitle: "Client-Side Video Game Store",
           summary: "Browse and search games, then keep a cart saved in browser storage.",
           features: [
@@ -538,7 +561,7 @@ export const translations = {
         },
         nutriflow: {
           title: "NutriFlow — Nutrition & Wellness Coach",
-          desc: "Dynamic web application connected to a recipe API (Fetch async/await) with instant search, automatic calorie Nutri-Badges, daily intake calculation stored in LocalStorage, and a responsive SASS grid.",
+          desc: "I implemented favorite toggling in the JavaScript storage service. The app fetches recipes from an API and persists daily calorie totals in localStorage.",
           subtitle: "Recipe Discovery & Nutrition Tracker",
           summary: "Search recipes from an external API, view calorie indicators, and track daily intake.",
           features: [
@@ -549,7 +572,7 @@ export const translations = {
         },
         arenasync: {
           title: "ArenaSync — Sports Tournament Manager",
-          desc: "Modular React application enabling tournament browsing, dynamic filtering by sport, participant management via props, and adaptive status displays (skeleton loaders, dynamic badges).",
+          desc: "I added validation to the React registration form and updated the selected tournament’s participant list on registration. Components share data through props and filter tournaments by sport.",
           subtitle: "Sports Tournament Manager",
           summary: "Browse tournaments, filter by sport, and review participants and their statuses.",
           features: [
@@ -560,7 +583,7 @@ export const translations = {
         },
         flowstate: {
           title: "FlowState — Productivity Dashboard",
-          desc: "Modular ES6 JavaScript dashboard integrating a task manager (CRUD, Regex validation, LocalStorage), a Pomodoro timer (25/5 min), and comprehensive UI state management.",
+          desc: "I added task editing to this ES6 dashboard. Separate modules handle tasks, rendering and the Pomodoro timer, with task data persisted in localStorage.",
           subtitle: "Productivity Dashboard",
           summary: "Manage tasks and Pomodoro sessions in a browser dashboard that saves tasks locally.",
           features: [
@@ -571,7 +594,7 @@ export const translations = {
         },
         antisaturator: {
           title: "Anti-Saturator — Intelligent Task Dispatcher",
-          desc: "Dynamic decision-support web app calculating priority tasks based on user energy levels using a weighted scoring algorithm, Regex validation, and Focus mode.",
+          desc: "I organized the Sass styles for Focus mode and responsive mixins. A weighted score prioritizes tasks based on the user’s energy level.",
           subtitle: "Energy-Based Task Prioritization Tool",
           summary: "Prioritize tasks with a weighted score based on your energy level.",
           features: [
@@ -582,7 +605,7 @@ export const translations = {
         },
         travel_stories: {
           title: "Travel Stories — Travel Blog & Narratives",
-          desc: "Mobile-First web application for discovering immersive travel stories with thematic filters, favorites management, user profiles, and dark mode.",
+          desc: "The mobile-first interface lets readers filter travel stories by theme and revisit favorites. Navigation and story cards adapt to small screens and dark mode.",
           subtitle: "Mobile-First Travel Story Platform",
           summary: "Browse travel stories by theme, manage favorites, and view profiles.",
           features: [
@@ -593,7 +616,7 @@ export const translations = {
         },
         viator: {
           title: "Viator — Tourism Activities Platform",
-          desc: "UI/UX design in Figma and responsive front-end development of a tourism activity booking platform compliant with W3C and WCAG accessibility standards.",
+          desc: "I linked the home page to the activities catalog. The responsive interface translates Figma designs into HTML and CSS with Tailwind.",
           subtitle: "Tourist Activities Booking Interface",
           summary: "A Figma-designed concept integrated as a responsive web interface for tourist activities.",
           features: [
@@ -615,7 +638,7 @@ export const translations = {
       stats: ["Years of Coding", "Projects", "Technologies"],
       downloadTitle: "Download my full CV",
       updated: "Updated",
-      download: "Download CV",
+      download: "Download CV (FR)",
       done: "Completed",
       progress: "In progress",
       viewCertification: "View certification",
@@ -629,8 +652,14 @@ export const translations = {
         "Diplôme de Technicien Spécialisé en Développement Digital (Option Full Stack)": { title: "Specialized Digital Development Technician Diploma (Full-Stack Option)", desc: "Project-oriented full-stack training and software engineering.", org: "ISTA NTIC, Béni Mellal", date: "2021 - 2023", tags: ["HTML/CSS", "JavaScript", "React", "Laravel", "MySQL", "Scrum"] },
         "1ère année universitaire, Sciences Mathématiques et Informatique": { title: "1st Year University Studies, Mathematical Sciences & Computer Science", desc: "Strong foundation in algorithms, logic, and applied mathematics.", org: "FP Béni Mellal, USMS", date: "2019 - 2020", tags: ["Algorithms", "Logic", "Mathematics"] },
       },
+      projectWork: {
+        title: "Full-Stack Developer",
+        type: "Personal & Academic Projects",
+        date: "2024 – Present",
+        desc: "Developing responsive web applications and REST APIs through personal and academic projects using Laravel, React, PHP, JavaScript, and MySQL.",
+      },
+      professionalExperience: "Professional experience",
       experienceItems: {
-        "Développeur Full-Stack Freelance": { title: "Freelance Full-Stack Developer", desc: "Design and delivery of modern web solutions.", org: "Independent", date: "2024 - Present", tags: ["React", "Laravel", "Tailwind"] },
         "Développeur Web Front-End (Stage)": { title: "Front-End Web Developer (Internship)", desc: "Developed and enhanced a corporate website UI with React.js, integrated reusable UI components, and delivered a modern responsive client portfolio.", org: "Training Edge Consulting, Béni Mellal", date: "March 2023 - May 2023", tags: ["React.js", "UI Components", "Responsive"] },
       },
       certificationDates: {
@@ -659,8 +688,9 @@ export const translations = {
       subjectPlaceholder: "Your subject",
       messageLabel: "Message",
       messagePlaceholder: "Tell me about your opportunity or project...",
-      send: "Send",
-      sent: "Your email application has opened; you only need to send it.",
+      phone: "Phone",
+      send: "Open email app",
+      mailHint: "If nothing opens, copy the email address and send your message manually.",
     },
   },
 };

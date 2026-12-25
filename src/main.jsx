@@ -5,6 +5,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import App from "./App";
 import { LanguageProvider } from "./context/LanguageContext";
 import "./index.css";
+import "./design.css";
 
 config.autoAddCss = false;
 

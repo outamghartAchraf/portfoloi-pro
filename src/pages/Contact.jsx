@@ -1,7 +1,7 @@
 import ContactForm from "../sections/ContactForm";
 
-function Contact({ darkMode }) {
-  return <ContactForm darkMode={darkMode} />;
+function Contact() {
+  return <ContactForm />;
 }
 
 export default Contact;
